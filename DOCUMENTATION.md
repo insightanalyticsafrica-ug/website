@@ -183,9 +183,9 @@ were restored with new wording in step 9.
 
 - Deleted `public/tb-prediction-mulago-manuscript.pdf`, whose results (XGBoost best) contradicted
   the final dissertation. It is no longer downloadable from the site.
-- Name spelling: the surname is **Agweng** everywhere. The team section uses "Agweng Phiona";
-  research author lists keep "Fiona Agweng" as printed in the published papers, because citations
-  must match the journal.
+- Name spelling: the site now uses the name as printed in the published articles, **Fiona Agweng**
+  ("Agweng Fiona" in the surname-first team list). The photo was renamed to
+  `src/assets/team/fiona-agweng.jpg`.
 
 ---
 
@@ -484,7 +484,7 @@ The repository's **Settings → Pages → Source** must stay set to **GitHub Act
 | `ai-positioning` | #3 | Repositioned the site around AI | Merged |
 | `ai-tone` | — | Corrected the AI wording, hid the hero buttons, added this documentation | Included in `redesign-research-update` |
 | `redesign-research-update` | #4 | Redesign, research rebuilt from final papers, partner logos, clean-up (steps 9–10) | Merged |
-| `remove-old-tb-manuscript` | — | Deleted the outdated TB manuscript PDF; closed the name-spelling to-do | Awaiting pull request and merge |
+| `remove-old-tb-manuscript` | — | Deleted the outdated TB manuscript PDF; Fiona Agweng's name as in the articles | Awaiting pull request and merge |
 
 Merged branches can be deleted on GitHub; their history stays in `main`.
 
