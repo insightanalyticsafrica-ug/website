@@ -6,7 +6,7 @@ import type { ImageMetadata } from "astro";
 import ernest from "../assets/team/ernest-ekiru.png";
 import samuel from "../assets/team/samuel-munyole.png";
 import edward from "../assets/team/edward-ikoona.png";
-import phiona from "../assets/team/phiona-agweng.jpg";
+import fiona from "../assets/team/fiona-agweng.jpg";
 import sorudaLogo from "../assets/partners/soruda.png";
 import makerereLogo from "../assets/partners/makerere-sph.png";
 import idrcLogo from "../assets/partners/idrc.png";
@@ -132,7 +132,7 @@ export const team: Member[] = [
   { name: "Ekiru Ernest Ochepa", role: "Founder", photo: ernest },
   { name: "Munyole Samuel", role: "Co-Founder", photo: samuel },
   { name: "Ikoona Edward", role: "Co-Founder", photo: edward },
-  { name: "Agweng Phiona", role: "Co-Founder", photo: phiona },
+  { name: "Agweng Fiona", role: "Co-Founder", photo: fiona },
 ];
 
 // Partner logos for the scrolling slideshow, in this order. Logos live in src/assets/partners/ and
@@ -146,7 +146,7 @@ export const partners: Partner[] = [
   { name: "Infectious Diseases Research Collaboration (IDRC)", logo: idrcLogo },
 ];
 
-// True if an author's name contains a founder's surname, e.g. "Fiona Agweng" matches "Agweng Phiona".
+// True if an author's name contains a founder's surname, e.g. "Fiona Agweng" matches "Agweng Fiona".
 const founderSurnames = team.map((m) => m.name.split(" ")[0].toLowerCase());
 export const isFounder = (author: string) =>
   author
