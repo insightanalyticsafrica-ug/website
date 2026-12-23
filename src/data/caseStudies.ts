@@ -181,7 +181,7 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Logistic regression", "Random forest", "XGBoost", "SMOTE"],
     banner: "violet",
     authors: ["Ekiru Ernest Ochepa"],
-    source: "Master of Biostatistics dissertation, Makerere University School of Public Health, 2025",
+    source: "Research project, Makerere University School of Public Health, 2025",
     peerReviewed: false,
     links: [],
     studyArea: "Mulago National Referral Hospital, Kampala, Uganda",
@@ -226,7 +226,7 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Survey-weighted regression", "Google Earth Engine", "Transmission model"],
     banner: "gold",
     authors: ["Ekiru Ernest Ochepa"],
-    source: "Report, Kujenga AI/ML programme, December 2026",
+    source: "Research project, CoRE AI, December 2026",
     peerReviewed: false,
     links: [
       {
@@ -237,7 +237,8 @@ export const caseStudies: CaseStudy[] = [
     studyArea: "All 15 regions of Uganda",
     population: "7,049 children aged 0–59 months tested in the 2018–19 Uganda Malaria Indicator Survey",
     design: "Survey-weighted logistic regression, coverage scenarios and a child–mosquito transmission model",
-    institutions: "Kujenga AI/ML programme, CoRE AI (Uppsala University and Makerere University)",
+    institutions:
+      "Cluster of Research Excellence in Artificial Intelligence (CoRE AI) · Uppsala University and Makerere University",
     metrics: [
       { value: "7,049", label: "children tested" },
       { value: "9.1%", label: "national prevalence" },

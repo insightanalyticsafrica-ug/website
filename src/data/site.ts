@@ -55,20 +55,20 @@ export const steps = [
 // src/components/home/Services.astro, so reorder the icons there if you reorder these.
 export const services = [
   {
-    title: "AI & machine learning solutions",
-    body: "Prediction, risk-stratification and forecasting models, from early disease detection to targeting scarce resources, validated before anyone relies on them.",
-  },
-  {
-    title: "AI-powered systems development",
-    body: "We use AI throughout development to build data systems, decision-support tools and dashboards faster, without cutting corners on testing.",
+    title: "Statistical modelling & research",
+    body: "Survival, frailty and regression models, study design and manuscripts ready for peer review.",
   },
   {
     title: "Disease modelling & surveillance",
     body: "Hybrid machine-learning and SEIR models that forecast outbreaks and test interventions before they are rolled out.",
   },
   {
-    title: "Statistical modelling & research",
-    body: "Survival, frailty and regression models, study design and manuscripts ready for peer review.",
+    title: "AI & machine learning solutions",
+    body: "Prediction, risk-stratification and forecasting models, from early disease detection to targeting scarce resources, validated before anyone relies on them.",
+  },
+  {
+    title: "AI-powered systems development",
+    body: "We use AI throughout development to build data systems, decision-support tools and dashboards faster, without cutting corners on testing.",
   },
   {
     title: "Monitoring & evaluation",

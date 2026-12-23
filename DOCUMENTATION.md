@@ -187,6 +187,16 @@ were restored with new wording in step 9.
   ("Agweng Fiona" in the surname-first team list). The photo was renamed to
   `src/assets/team/fiona-agweng.jpg`.
 
+### Step 12. Services reordered, project labels simplified (December 2026)
+
+- "What we do" now leads with what our published work proves: Statistical modelling & research,
+  Disease modelling & surveillance, AI & machine learning solutions, AI-powered systems
+  development, then Monitoring & evaluation.
+- The TB project is labelled "Research project, Makerere University School of Public Health, 2025"
+  and the under-5 malaria project "Research project, CoRE AI, December 2026". CoRE AI is the
+  Cluster of Research Excellence in Artificial Intelligence (Uppsala University and Makerere
+  University), written in full on the project page.
+
 ---
 
 ## 2. Decisions and why we made them
@@ -484,7 +494,8 @@ The repository's **Settings → Pages → Source** must stay set to **GitHub Act
 | `ai-positioning` | #3 | Repositioned the site around AI | Merged |
 | `ai-tone` | — | Corrected the AI wording, hid the hero buttons, added this documentation | Included in `redesign-research-update` |
 | `redesign-research-update` | #4 | Redesign, research rebuilt from final papers, partner logos, clean-up (steps 9–10) | Merged |
-| `remove-old-tb-manuscript` | — | Deleted the outdated TB manuscript PDF; Fiona Agweng's name as in the articles | Awaiting pull request and merge |
+| `remove-old-tb-manuscript` | #5, #6 | Deleted the outdated TB manuscript PDF; Fiona Agweng's name as in the articles | Merged |
+| `reorder-services-research-labels` | — | Services reordered; TB and malaria projects labelled "Research project" | Awaiting pull request and merge |
 
 Merged branches can be deleted on GitHub; their history stays in `main`.
 
