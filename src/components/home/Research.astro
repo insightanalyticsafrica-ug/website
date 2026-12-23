@@ -1,6 +1,8 @@
 ---
 // Research cards in the style of the personal site's "Featured projects". Clicking a card opens
-// the project's own page (abstract, key numbers, links to the paper).
+// the project's own page (abstract, key numbers, links to the paper). A project with an image
+// shows it in the banner under a navy tint; one without keeps its colour gradient.
+import { Image } from "astro:assets";
 import { caseStudies } from "../../data/caseStudies";
 import { url } from "../../lib/url";
 
@@ -18,7 +20,17 @@ const studyUrl = (slug: string) => url(`/case-studies/${slug}/`);
     {
       caseStudies.map((c) => (
         <article class="card project">
-          <div class:list={["banner", `banner-${c.banner}`]}>
+          <div class:list={["banner", `banner-${c.banner}`, { "has-image": c.image }]}>
+            {c.image && (
+              <Image
+                src={c.image.src}
+                alt=""
+                widths={[480, 800]}
+                sizes="(max-width: 860px) 100vw, 560px"
+                class="banner-img"
+                style={`object-position: ${c.image.position ?? "center"}`}
+              />
+            )}
             <span class="pill">{c.category}</span>
           </div>
           <div class="body">
@@ -65,10 +77,33 @@ const studyUrl = (slug: string) => url(`/case-studies/${slug}/`);
     box-shadow: 0 12px 28px -12px rgba(15, 27, 51, 0.25);
   }
   .banner {
+    position: relative;
     height: 112px;
     padding: 16px 18px;
     display: flex;
     align-items: flex-end;
+  }
+  .banner.has-image {
+    height: 168px;
+  }
+  /* The picture is decoration here (alt=""): the card's title says what the project is. */
+  .banner-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Navy tint at the bottom, so the white category pill stands out on any picture. */
+  .banner.has-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14, 42, 92, 0.55) 0%, rgba(14, 42, 92, 0) 55%);
+  }
+  .banner .pill {
+    position: relative;
+    z-index: 1;
   }
   .body {
     flex: 1;

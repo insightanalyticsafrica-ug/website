@@ -1,10 +1,12 @@
 ---
 // One page per research project, opened from the cards in the home page's Research section.
+// The project's image (if any) sits behind the title and is the page's share image.
 import type { GetStaticPaths } from "astro";
+import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Contact from "../../components/home/Contact.astro";
 import { caseStudies, type CaseStudy } from "../../data/caseStudies";
-import { isFounder } from "../../data/site";
+import { isTeamMember } from "../../data/site";
 import { url } from "../../lib/url";
 
 export const getStaticPaths = (() =>
@@ -24,11 +26,24 @@ const facts = [
 const others = caseStudies.filter((c) => c.slug !== study.slug);
 ---
 
-<Base title={study.cardTitle} description={study.summary}>
+<Base title={study.cardTitle} description={study.summary} shareImage={study.image?.src}>
   <article class="content">
     <a href={url("/#research")} class="back">← All research</a>
 
-    <header class:list={["head", `banner-${study.banner}`]}>
+    <header class:list={["head", `banner-${study.banner}`, { "has-image": study.image }]}>
+      {
+        study.image && (
+          <Image
+            src={study.image.src}
+            alt=""
+            widths={[800, 1600]}
+            sizes="(max-width: 1200px) 100vw, 1160px"
+            class="head-img"
+            style={`object-position: ${study.image.position ?? "center"}`}
+            loading="eager"
+          />
+        )
+      }
       <span class="pill">{study.category}</span>
       <h1>{study.title}</h1>
     </header>
@@ -38,7 +53,7 @@ const others = caseStudies.filter((c) => c.slug !== study.slug);
         {
           study.authors.map((a, i) => (
             <>
-              {isFounder(a) ? <strong>{a}</strong> : a}
+              {isTeamMember(a) ? <strong>{a}</strong> : a}
               {i < study.authors.length - 1 && ", "}
             </>
           ))
@@ -59,7 +74,7 @@ const others = caseStudies.filter((c) => c.slug !== study.slug);
           </div>
         )
       }
-      {study.authors.some(isFounder) && <p class="note">Names in bold are Insight Analytics Africa founders.</p>}
+      {study.authors.some(isTeamMember) && <p class="note">Names in bold are Insight Analytics Africa team members.</p>}
     </div>
 
     <ul class="metrics" aria-label="Key numbers">
@@ -115,7 +130,11 @@ const others = caseStudies.filter((c) => c.slug !== study.slug);
           others.map((c) => (
             <li>
               <a href={url(`/case-studies/${c.slug}/`)} class="card">
-                <span class:list={["dot", `banner-${c.banner}`]} aria-hidden="true" />
+                <span class:list={["dot", `banner-${c.banner}`]} aria-hidden="true">
+                  {c.image && (
+                    <Image src={c.image.src} alt="" width={72} height={72} style={`object-position: ${c.image.position ?? "center"}`} />
+                  )}
+                </span>
                 <span>
                   <span class="cat">{c.category}</span>
                   <span class="t">{c.cardTitle}</span>
@@ -150,6 +169,29 @@ const others = caseStudies.filter((c) => c.slug !== study.slug);
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
+  }
+  .head.has-image {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(110px, 16vw, 190px);
+  }
+  .head-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Navy tint, darkest behind the title, so the white text reads on any picture. */
+  .head.has-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14, 42, 92, 0.88) 0%, rgba(14, 42, 92, 0.45) 55%, rgba(14, 42, 92, 0.15) 100%);
+  }
+  .head > :not(.head-img) {
+    position: relative;
+    z-index: 1;
   }
   h1 {
     color: var(--white);
@@ -315,6 +357,12 @@ const others = caseStudies.filter((c) => c.slug !== study.slug);
     height: 36px;
     border-radius: 10px;
     flex: none;
+    overflow: hidden;
+  }
+  .dot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .cat {
     display: block;

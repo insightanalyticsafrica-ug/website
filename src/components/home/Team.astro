@@ -1,12 +1,15 @@
 ---
-// "Our team": one card per founder from `team` in src/data/site.ts.
+// "Our team": one card per person from `team` in src/data/site.ts, with their position.
 import { Image } from "astro:assets";
 import { team } from "../../data/site";
 ---
 
 <section id="team" class="content section" aria-labelledby="team-title">
   <h2 id="team-title" class="section-title">Our team</h2>
-  <p class="section-intro">There are no junior hand-offs. The four founders do the work themselves.</p>
+  <p class="section-intro">
+    All four of us are biostatisticians with an MSc in Biostatistics. There are no junior hand-offs: we do the work
+    ourselves.
+  </p>
   <ul>
     {
       team.map((m) => (
@@ -14,6 +17,7 @@ import { team } from "../../data/site";
           <Image src={m.photo} alt={m.name} width={240} class="photo" />
           <p class="name">{m.name}</p>
           <p class="role">{m.role}</p>
+          {m.focus && <p class="focus">{m.focus}</p>}
         </li>
       ))
     }
@@ -54,5 +58,11 @@ import { team } from "../../data/site";
     font-size: 14px;
     font-weight: 600;
     color: var(--blue);
+  }
+  .focus {
+    margin-top: 2px;
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--muted);
   }
 </style>

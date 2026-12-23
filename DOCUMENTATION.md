@@ -145,7 +145,7 @@ were restored with new wording in step 9.
   site's, then moved back to a navy bar across the top (`src/components/Header.astro`), which suits
   a company site better and gives the content the full width. `Logo.astro` was removed. Headings now use Bricolage Grotesque.
 - **Research rebuilt from the final papers** in `research_projects/`. Each project has a card on the
-  home page and its own page with the abstract (word for word), key numbers, authors (founders in
+  home page and its own page with the abstract (word for word), key numbers, authors (team members in
   bold), "Why it matters" and links to the paper.
 - **Added:** the climate and respiratory disease paper (Agweng et al., *BMC Public Health* 2026).
 - **Corrected:** the TB study now follows the final dissertation (logistic regression best, F1 78%),
@@ -163,8 +163,11 @@ were restored with new wording in step 9.
 - **Partners shown as a scrolling logo slideshow**, in this order: SORUDA (new), Makerere University School of Public
   Health, IDRC. The SORUDA logo was cropped from a screenshot of soruda.org; ask SORUDA for the
   original file for a sharper version.
-- **Home page numbers** (founders, peer-reviewed papers, projects, services) are counted from the
-  data files, so they stay true when content changes.
+- **Home page numbers** (peer-reviewed papers, projects, services) are counted from the data
+  files, so they stay true when content changes. Papers and projects carry a "+" ("at least this
+  many"), since the site shows only part of our work. "6+ regions of Uganda covered by our
+  research" is typed in `src/components/home/Hero.astro` (the under-5 malaria study alone covers
+  all 15).
 
 ### Step 10. Code review and clean-up (23 December 2026)
 
@@ -186,6 +189,32 @@ were restored with new wording in step 9.
 - Name spelling: the site now uses the name as printed in the published articles, **Fiona Agweng**
   ("Agweng Fiona" in the surname-first team list). The photo was renamed to
   `src/assets/team/fiona-agweng.jpg`.
+
+### Step 12. Services reordered, project labels simplified (December 2026)
+
+- "What we do" now leads with what our published work proves: Statistical modelling & research,
+  Disease modelling & surveillance, AI & machine learning solutions, AI-powered systems
+  development, then Monitoring & evaluation.
+- The TB project is labelled "Research project, Makerere University School of Public Health, 2025"
+  and the under-5 malaria project "Research project, CoRE AI, December 2026". CoRE AI is the
+  Cluster of Research Excellence in Artificial Intelligence (Uppsala University and Makerere
+  University), written in full on the project page.
+
+### Step 13. Pictures on research projects, team positions (23 December 2026)
+
+- Each research card now shows a picture instead of a plain colour, with a navy shade at the
+  bottom so the label stays readable. The same picture sits behind the title on the project page
+  and is the picture shown when the page is shared. A project without a picture keeps its colour.
+  Pictures are in `src/assets/studies/`: Kampala skyline (air quality), mother and baby under a bed
+  net (Busia), lungs illustration (TB), indoor spraying (under-5 malaria). Charts from the papers
+  were tried and dropped: their small text doesn't read in a banner.
+- "Our team" shows positions instead of Founder / Co-Founder: Founder & Executive Director (with
+  "Data Science & AI Lead" as a second line), Data & Field Operations Lead, Monitoring,
+  Evaluation & Learning Lead, Research & Study Design Lead. "Founders" elsewhere on the site
+  became "team" or "us".
+- The home page's first number, team size, became "6+ regions of Uganda covered by our research",
+  since "Our team" already shows the four of us. Papers and projects now read "2+" and "4+";
+  services stay an exact 5, matching the list below them.
 
 ---
 
@@ -362,8 +391,9 @@ the cards.
 | `cardTitle` | Short, plain-language headline for the card |
 | `summary` | Two or three plain sentences; also the page's search description |
 | `tags` | Methods and tools, shown as small tags |
-| `banner` | Card colour: `"sky"`, `"deep"`, `"violet"` or `"gold"` |
-| `authors` | Author list in the paper's order. Founders are shown in bold automatically. |
+| `banner` | Card colour: `"sky"`, `"deep"`, `"violet"` or `"gold"`. Shown when there is no `image`. |
+| `image` | Optional `{ src, alt, position }`: the card and page-header picture, imported from `src/assets/studies/`. `position` (CSS `object-position`, e.g. `"30% 25%"`) picks which part stays in view when cropped. Use only pictures we have the right to use. |
+| `authors` | Author list in the paper's order. Team members are shown in bold automatically. |
 | `source` | Journal and citation, or e.g. "Master's dissertation, …" |
 | `peerReviewed` | `true` for journal articles. Shows a badge and counts in the home page numbers. |
 | `links` | `{ label, href }` list. The first is the dark button, e.g. the DOI link. |
@@ -381,8 +411,8 @@ download terms don't allow re-hosting.
 1. Put the photo in `src/assets/team/` as `firstname-lastname.jpg` (or `.png`). It is cropped to a
    circle from the top, so a portrait with the face in the upper part works best.
 2. Import it at the top of `src/data/site.ts`.
-3. Add `{ name, role, photo }` to the `team` array. The array order is the order on the page.
-   Write the name surname first (e.g. "Ikoona Edward"): the first word is used to put founders in
+3. Add `{ name, role, photo }` to the `team` array (optionally `focus`, a second line under the role). The array order is the order on the page.
+   Write the name surname first (e.g. "Ikoona Edward"): the first word is used to put team members in
    bold in research author lists.
 
 ### Change or add an image
@@ -484,7 +514,9 @@ The repository's **Settings → Pages → Source** must stay set to **GitHub Act
 | `ai-positioning` | #3 | Repositioned the site around AI | Merged |
 | `ai-tone` | — | Corrected the AI wording, hid the hero buttons, added this documentation | Included in `redesign-research-update` |
 | `redesign-research-update` | #4 | Redesign, research rebuilt from final papers, partner logos, clean-up (steps 9–10) | Merged |
-| `remove-old-tb-manuscript` | — | Deleted the outdated TB manuscript PDF; Fiona Agweng's name as in the articles | Awaiting pull request and merge |
+| `remove-old-tb-manuscript` | #5, #6 | Deleted the outdated TB manuscript PDF; Fiona Agweng's name as in the articles | Merged |
+| `reorder-services-research-labels` | — | Services reordered; TB and malaria projects labelled "Research project" | Awaiting pull request and merge |
+| `research-images-team-roles` | — | Pictures on research projects; team positions (step 13). Built on top of the branch above. | Awaiting pull request and merge |
 
 Merged branches can be deleted on GitHub; their history stays in `main`.
 
@@ -505,6 +537,8 @@ These keep the site credible with funders, partners and clients, who do check cl
 5. **AI claims must be specific.** Say what the tool or model does and how the results were
    checked, as the TB study does, rather than general claims about "cutting-edge AI".
 6. **Every image needs alt text** describing what it shows. Decorative images use `alt=""`.
+   Only use pictures we took, bought or that are free to use (e.g. Unsplash, Pexels), never
+   another organisation's branded material.
 7. **Write plainly.** Short sentences and no jargon on the home page; technical detail belongs on
    case-study pages. Describe us simply ("a data analytics and research organisation"), not
    with phrases like "founded by four biostatisticians".
@@ -602,7 +636,7 @@ Items that still need real content or a decision:
       the field data-quality monitor.
 - [ ] **Partners.** Add any other institutions we have genuinely worked with. Replace the SORUDA
       logo with the original file from SORUDA when available.
-- [ ] **Team details.** Optionally add a specialism or one-line bio for each founder.
+- [ ] **Team details.** Optionally add a specialism or one-line bio for each team member.
 - [ ] **Old copies of the site.** `F:\Local Disk\Insight_Analytics_Africa\website` (the old Lovable
       React site), the private repository `ekiru111/insight-africa-ui` and the Lovable project still
       exist. Delete them, or at least disconnect Lovable, so nobody edits the wrong site.
