@@ -1,14 +1,5 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Allow all search engines and link-preview bots to read the whole site.
+# Note: crawlers only read robots.txt at a domain's root, so this takes effect once the site moves
+# to its own domain (see "Moving to a custom domain" in README.md).
 User-agent: *
 Allow: /

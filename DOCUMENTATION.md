@@ -131,12 +131,53 @@ models in our work, so the wording was changed:
 | About: "An AI startup with clinical-grade rigour" | "Analytics and research with clinical-grade rigour" |
 | Services: "led by a founding biostatistician" | "led by one of our founders" |
 
-The hero buttons **"Start an AI project"** and **"How we use AI"** were commented out for now (see
-[Restore the hero buttons](#restore-the-hero-buttons)).
+The hero buttons **"Start an AI project"** and **"How we use AI"** were commented out for now. They
+were restored with new wording in step 9.
 
 ### Step 8. This documentation (28 October 2026)
 
 `DOCUMENTATION.md` (this file) added so anyone can see what was done and where to find things.
+
+### Step 9. Redesign in the personal-site style, research pages rebuilt (23 December 2026)
+
+- **New look:** modelled on Ernest's personal site (light page, white cards, gold highlights), with
+  its teal replaced by the blues of the logo. The menu was first a left sidebar like the personal
+  site's, then moved back to a navy bar across the top (`src/components/Header.astro`), which suits
+  a company site better and gives the content the full width. `Logo.astro` was removed. Headings now use Bricolage Grotesque.
+- **Research rebuilt from the final papers** in `research_projects/`. Each project has a card on the
+  home page and its own page with the abstract (word for word), key numbers, authors (founders in
+  bold), "Why it matters" and links to the paper.
+- **Added:** the climate and respiratory disease paper (Agweng et al., *BMC Public Health* 2026).
+- **Corrected:** the TB study now follows the final dissertation (logistic regression best, F1 78%),
+  not the earlier manuscript (XGBoost F1 88%). The under-5 malaria study now follows the December
+  2026 report (7,049 children, 15 regions), not the earlier GitHub project. The old map and SEIR
+  figures and the AI-generated Busia illustration are no longer shown.
+- **Hero buttons restored** as "Work with us" and "See our research".
+- **Opening section with a background image:** the navy and gold data-network image from the old
+  Lovable site (`src/assets/hero-bg.jpg`) fills the top of the home page, with a navy fade on the
+  left for legible text; the four number tiles overlap its bottom edge. Chosen from three mock-ups
+  saved in `demos/`. It is also the default social-share image, replacing the stock photo.
+- **"AI in our work" refocused** on the three main ways we use AI to speed up research: data
+  management, analysis and modelling, and M&E tools and reporting. The three principles and the
+  "Where we apply AI" list were removed.
+- **Partners shown as a scrolling logo slideshow**, in this order: SORUDA (new), Makerere University School of Public
+  Health, IDRC. The SORUDA logo was cropped from a screenshot of soruda.org; ask SORUDA for the
+  original file for a sharper version.
+- **Home page numbers** (founders, peer-reviewed papers, projects, services) are counted from the
+  data files, so they stay true when content changes.
+
+### Step 10. Code review and clean-up (23 December 2026)
+
+- Every source file now starts with a comment saying what it is and where its content comes from;
+  data files explain each section and which icons depend on order.
+- Removed unused code (`getCaseStudy`) and unused images (`src/assets/hero.jpg`,
+  `src/assets/studies/`; copies remain in the old `website` folder). Shared research styles
+  (`.citation`, `.reviewed`) moved into `global.css` instead of being repeated.
+- `venv/` (an empty local Python environment, not used by the site) deleted and added to
+  `.gitignore`. The site's packages already stay inside the project, in `node_modules/`;
+  `robots.txt` simplified; `npm run check` added.
+- Reproducibility checked: a fresh copy installed with `npm ci` from `package-lock.json` builds with
+  0 errors, 0 warnings, 0 hints, and all 140 internal links and anchors in the built site resolve.
 
 ---
 
@@ -177,6 +218,7 @@ Open <http://localhost:4321/website/>. The page reloads automatically when you s
 | Command | What it does |
 | ------- | ------------ |
 | `npm run dev` | Local development server at `http://localhost:4321/website/` |
+| `npm run check` | Type-checks everything without building |
 | `npm run build` | Type-checks everything (`astro check`), then builds to `dist/` |
 | `npm run preview` | Serves the built `dist/` folder locally, exactly as it will go live |
 
@@ -194,28 +236,31 @@ Always run `npm run build` before pushing. If it fails locally, it will fail on 
 | Case study (one per study) | `/website/case-studies/<slug>/` | `src/pages/case-studies/[slug].astro` |
 | Not found | any unknown URL | `src/pages/404.astro` |
 
-The case-study pages are generated automatically from `src/data/caseStudies.ts`:
+The research project pages are generated automatically from `src/data/caseStudies.ts`:
 
-- `/website/case-studies/uganda-malaria-spatio-temporal-ml/`
+- `/website/case-studies/climate-air-quality-respiratory-disease-kampala/`
 - `/website/case-studies/infant-malaria-recurrence-busia/`
 - `/website/case-studies/tb-prediction-machine-learning-mulago/`
+- `/website/case-studies/uganda-malaria-spatio-temporal-ml/` (now the indoor spraying and housing
+  report; the slug was kept so old links still work)
 
 ### Home page sections, top to bottom
 
 | Order | Section | Anchor (link with `/#…`) | Component file |
 | ----- | ------- | ------------------------ | -------------- |
-| 1 | Hero | none | `src/components/home/Hero.astro` |
-| 2 | AI in our work | `#ai` | `src/components/home/AiApproach.astro` |
-| 3 | How we work | none | `src/components/home/HowWeWork.astro` |
-| 4 | Services | `#services` | `src/components/home/Services.astro` |
-| 5 | Research | `#research` | `src/components/home/Research.astro` |
+| 1 | Overview (headline, buttons, numbers) | `#overview` | `src/components/home/Hero.astro` |
+| 2 | What we do | `#services` | `src/components/home/Services.astro` |
+| 3 | AI in our work | `#ai` | `src/components/home/AiApproach.astro` |
+| 4 | How we work | none | `src/components/home/HowWeWork.astro` |
+| 5 | Research (project cards) | `#research` | `src/components/home/Research.astro` |
 | 6 | About | `#about` | `src/components/home/About.astro` |
 | 7 | Team | `#team` | `src/components/home/Team.astro` |
-| 8 | Partners | none | `src/components/home/Partners.astro` |
+| 8 | Institutions we've worked with | none | `src/components/home/Partners.astro` |
 | 9 | Contact | `#contact` | `src/components/home/Contact.astro` |
 
 The header and footer appear on every page (`src/components/Header.astro`,
-`src/components/Footer.astro`), wrapped by the shared layout `src/layouts/Base.astro`.
+`src/components/Footer.astro`), wrapped by the shared layout `src/layouts/Base.astro`. The header
+underlines the menu link of the section in view in gold.
 
 ### Folder map
 
@@ -229,23 +274,22 @@ The header and footer appear on every page (`src/components/Header.astro`,
 ├── README.md                      Short introduction, points here
 ├── public/                        Files served as-is (no processing)
 │   ├── favicon.ico
-│   ├── robots.txt
-│   └── tb-prediction-mulago-manuscript.pdf
+│   ├── robots.txt               Lets search engines read the site (effective on a custom domain)
+│   └── tb-prediction-mulago-manuscript.pdf   Older TB manuscript, no longer linked
 └── src/
     ├── assets/                    Images, optimised automatically at build time
-    │   ├── hero.jpg               Home page hero photo (also the default share image)
-    │   ├── mark.png               Africa logo mark used in the header and footer
-    │   ├── studies/               Case-study images and figures
+    │   ├── hero-bg.jpg            Opening-section background and default social-share image
+    │   ├── mark.png               Africa logo mark used in the header
+    │   ├── partners/              Partner logos
     │   └── team/                  Team portraits
     ├── components/
-    │   ├── Header.astro           Top navigation (desktop and mobile menu)
-    │   ├── Footer.astro           Footer links and contact details
-    │   ├── Logo.astro             Logo mark plus "Insight Analytics Africa" wordmark
+    │   ├── Header.astro           Top menu bar (menu button below 1080px wide)
+    │   ├── Footer.astro           Copyright line
     │   └── home/                  One file per home page section (table above)
     ├── data/
     │   ├── site.ts                Contact details, navigation, AI principles, services,
     │   │                          steps, mission, vision, values, team, partners
-    │   └── caseStudies.ts         All case-study content
+    │   └── caseStudies.ts         All research project content
     ├── layouts/
     │   └── Base.astro             <head> (title, description, share tags, fonts), header, footer
     ├── lib/
@@ -269,21 +313,20 @@ Only edit component files when changing layout, or wording that is not stored as
 | ---------- | --------- |
 | Email, phone, location | `site` in `src/data/site.ts` |
 | Site description (Google and social previews) | `site.description` in `src/data/site.ts` |
-| Menu links | `navLinks` in `src/data/site.ts` |
-| AI section heading and intro | `src/components/home/AiApproach.astro` |
-| AI principles (the three cards) | `aiPrinciples` in `src/data/site.ts` |
-| "Where we apply AI" list | `uses` at the top of `src/components/home/AiApproach.astro` |
+| Menu links | `navLinks` in `src/data/site.ts`; the "Work with us" button is in `src/components/Header.astro` |
+| AI section intro | `src/components/home/AiApproach.astro` |
+| AI in our work (the three cards) | `aiUses` in `src/data/site.ts` |
 | "How we work" steps | `steps` in `src/data/site.ts` |
 | Services (the first is the large lead card) | `services` in `src/data/site.ts`; icons in `src/components/home/Services.astro` |
 | Mission, vision, values | `mission`, `vision`, `values` in `src/data/site.ts` |
 | Team members | `team` in `src/data/site.ts`; photos in `src/assets/team/` |
-| Partner institutions | `partners` in `src/data/site.ts` |
-| Case studies (cards and full pages) | `caseStudies` in `src/data/caseStudies.ts` |
-| Hero headline, intro and buttons | `src/components/home/Hero.astro` |
+| Partner institutions and logos | `partners` in `src/data/site.ts`; logos in `src/assets/partners/` |
+| Research projects (cards and full pages) | `caseStudies` in `src/data/caseStudies.ts` |
+| Opening headline, intro, buttons, numbers and background image | `src/components/home/Hero.astro`; image in `src/assets/hero-bg.jpg` |
 | Other section headings and intros | the section's file in `src/components/home/` |
 | Browser tab title format | `fullTitle` in `src/layouts/Base.astro` |
 | Colours, fonts, spacing | `:root` variables in `src/styles/global.css` |
-| Footer columns | `src/components/Footer.astro` |
+| Footer line | `src/components/Footer.astro` |
 | Downloadable files (PDFs) | `public/` |
 | Site address or base path | `astro.config.mjs` |
 | Build and deployment | `.github/workflows/deploy.yml` |
@@ -298,41 +341,33 @@ Only edit component files when changing layout, or wording that is not stored as
 2. Edit it, save, and check the page at `http://localhost:4321/website/`.
 3. Run `npm run build`, then commit (see [section 7](#7-branches-review-and-deployment)).
 
-### Restore the hero buttons
+### Add or edit a research project
 
-The hero's "Start an AI project" and "How we use AI" buttons are commented out in
-`src/components/home/Hero.astro`. To bring them back:
+Each project is one object in the `caseStudies` array in `src/data/caseStudies.ts`. Adding an
+object creates its home-page card and its own page automatically. The array order is the order of
+the cards.
 
-1. Remove the `{/* … */}` comment wrapper around the `<div class="ctas">` block.
-2. Uncomment the `import { url } from "../../lib/url";` line at the top of the file.
-3. Update the button labels if needed, then run `npm run build`.
+| Field | Notes |
+| ----- | ----- |
+| `slug` | Becomes the URL. Lowercase words joined by hyphens. Don't change it after publishing, or old links break. |
+| `category` | Label on the card banner, e.g. `"Climate & health · Kampala"` |
+| `title` | Full formal title from the paper, shown on the project page |
+| `cardTitle` | Short, plain-language headline for the card |
+| `summary` | Two or three plain sentences; also the page's search description |
+| `tags` | Methods and tools, shown as small tags |
+| `banner` | Card colour: `"sky"`, `"deep"`, `"violet"` or `"gold"` |
+| `authors` | Author list in the paper's order. Founders are shown in bold automatically. |
+| `source` | Journal and citation, or e.g. "Master's dissertation, …" |
+| `peerReviewed` | `true` for journal articles. Shows a badge and counts in the home page numbers. |
+| `links` | `{ label, href }` list. The first is the dark button, e.g. the DOI link. |
+| `studyArea`, `population`, `design`, `institutions` | The facts box on the page |
+| `metrics` | Four `{ value, label }` pairs fit the layout best |
+| `abstract` | `{ heading, body }` list, copied **word for word** from the paper |
+| `abstractNote` | Optional, e.g. the licence under which the abstract is reproduced |
+| `takeaway` | One plain-language paragraph for "Why it matters" |
 
-### Add or edit a case study
-
-Each case study is one object in the `caseStudies` array in `src/data/caseStudies.ts`. Adding an
-object creates its full page and its home-page card automatically.
-
-| Field | Required | Notes |
-| ----- | -------- | ----- |
-| `slug` | yes | Becomes the URL. Lowercase words joined by hyphens. Don't change it after publishing, or old links break. |
-| `category` | yes | Small label above the title, e.g. `"Machine learning · Uganda"` |
-| `title` | yes | Full formal title, shown on the case-study page |
-| `cardTitle` | yes | Short, plain-language headline for the home-page card and footer |
-| `summary` | yes | Two or three sentences; also used as the page's search description |
-| `image` | no | Imported from `src/assets/studies/`. Shown at the top of the page and used as the share image |
-| `imageAlt` | if image | Describe what the image shows, for screen readers |
-| `studyArea`, `population`, `design`, `partners` | yes | The four fact boxes on the page |
-| `metrics` | yes | Four `{ value, label }` pairs fit the layout best |
-| `sections` | yes | `{ heading, body: [paragraphs] }`, usually Background, Approach, Findings |
-| `figures` | no | `{ image, alt, caption }` list, shown under "Figures" |
-| `pdf` | no | Path to a file in `public/`, e.g. `"/my-paper.pdf"`; shows a download button |
-| `code` | no | Link to a public code repository |
-
-The **first** entry in the array is the featured study on the home page, shown large with its
-image, so give it an `image`. Reorder the array to change which study is featured.
-
-To add an image: put the file in `src/assets/studies/`, import it at the top of
-`caseStudies.ts` (`import myImage from "../assets/studies/my-image.png";`), then use `image: myImage`.
+Link to journal articles (DOI, ResearchGate) rather than uploading their PDFs: the publisher's
+download terms don't allow re-hosting.
 
 ### Add, remove or update a team member
 
@@ -340,6 +375,8 @@ To add an image: put the file in `src/assets/studies/`, import it at the top of
    circle from the top, so a portrait with the face in the upper part works best.
 2. Import it at the top of `src/data/site.ts`.
 3. Add `{ name, role, photo }` to the `team` array. The array order is the order on the page.
+   Write the name surname first (e.g. "Ikoona Edward"): the first word is used to put founders in
+   bold in research author lists.
 
 ### Change or add an image
 
@@ -350,9 +387,17 @@ To add an image: put the file in `src/assets/studies/`, import it at the top of
 
 ### Add a partner
 
-Add the institution's name to `partners` in `src/data/site.ts`. Only add institutions we have
-actually worked with (see [Content rules](#8-content-rules)). If the list is empty, the section
-is hidden.
+Partners are shown as a scrolling logo slideshow (`src/components/home/Partners.astro`), in the
+order of the `partners` array in `src/data/site.ts`. It pauses on hover and stands still for
+visitors whose device is set to reduce motion. The logos are repeated automatically so the strip
+never shows a gap, however few partners there are.
+
+1. Put the logo in `src/assets/partners/`, cropped close with a little white margin. PNG works best.
+2. Import it at the top of `src/data/site.ts`.
+3. Add `{ name, logo }` to `partners`. The name is used as the logo's alt text.
+
+Only add institutions we have actually worked with (see [Content rules](#8-content-rules)). If the
+list is empty, the section is hidden.
 
 ### Add a link inside the site
 
@@ -370,7 +415,7 @@ A plain `href="/#contact"` breaks on the live site, because the site is served f
 
 ### Hide something temporarily
 
-Wrap it in an Astro comment, `{/* … */}`, as was done for the hero buttons. Unlike an HTML
+Wrap it in an Astro comment, `{/* … */}`, as was done for the hero buttons until step 9. Unlike an HTML
 comment (`<!-- … -->`), it is removed from the published page entirely.
 
 ### Add a new page
@@ -382,7 +427,7 @@ Create a file in `src/pages/`, for example `src/pages/careers.astro`, using the 
 import Base from "../layouts/Base.astro";
 ---
 <Base title="Careers" description="Work with Insight Analytics Africa.">
-  <section class="section"><div class="container"><h1 class="h2">Careers</h1></div></section>
+  <section class="content section"><h1 class="section-title">Careers</h1></section>
 </Base>
 ```
 
@@ -431,6 +476,7 @@ The repository's **Settings → Pages → Source** must stay set to **GitHub Act
 | `fix-deploy-node` | #2 | Fixed the failing deploy (Node version) | Merged |
 | `ai-positioning` | #3 | Repositioned the site around AI | Merged |
 | `ai-tone` | — | Corrected the AI wording, hid the hero buttons, added this documentation | Awaiting merge |
+| — | — | Redesign in the personal-site style, research rebuilt from final papers (step 9) | Not yet committed |
 
 Merged branches can be deleted on GitHub; their history stays in `main`.
 
@@ -444,43 +490,47 @@ These keep the site credible with funders, partners and clients, who do check cl
    Don't add client counts, years in business, "trusted by" logos or percentages unless they are
    true and verifiable.
 2. **Partners are institutions we have actually worked with.**
-3. **Case-study numbers must match the source paper.** When in doubt, quote the paper.
+3. **Research numbers must match the final source paper** (in `research_projects/`). Abstracts
+   are copied word for word. When in doubt, quote the paper.
 4. **Describe our AI work accurately.** We use existing AI tools and models; we have not built our
    own AI model. Say "we use AI to…", not "we build AI" or "our AI".
 5. **AI claims must be specific.** Say what the tool or model does and how the results were
    checked, as the TB study does, rather than general claims about "cutting-edge AI".
 6. **Every image needs alt text** describing what it shows. Decorative images use `alt=""`.
 7. **Write plainly.** Short sentences and no jargon on the home page; technical detail belongs on
-   case-study pages. Describe the company simply ("a data analytics and research company"), not
+   case-study pages. Describe us simply ("a data analytics and research organisation"), not
    with phrases like "founded by four biostatisticians".
 
 ---
 
 ## 9. Design system
 
-The look is Concept C from the design exploration, with the research section laid out like
-Concept A (see [Step 2](#step-2-design-exploration-24-october-2026)).
+The look follows Ernest's personal site (light page, white cards, gold highlights),
+with its teal replaced by the blues of the logo (`src/assets/mark.png`: sky `#26a7f3`, blue
+`#2f69e2`, deep swoosh `#154d9b`, violet `#4627c7`).
 
 | Token (in `global.css`) | Value | Used for |
 | ----------------------- | ----- | -------- |
-| `--ink` | `#14201b` | Body text, dark buttons, "AI in our work" background |
-| `--muted` | `#3e4b45` | Secondary text |
-| `--green` | `#0f3d2e` | About section, footer, highlighted cards |
-| `--green-2` | `#1c6b50` | Accent text, labels, link hover |
-| `--gold` | `#e3a92b` | Primary buttons, contact band, accents on dark |
-| `--soft` | `#f1f5f2` | Light card backgrounds |
-| `--research-bg` | `#f3f6f4` | Research section background |
-| `--line` | `#dde5e0` | Borders |
-| `--on-green` | `#d3e2da` | Body text on dark backgrounds |
+| `--ink` | `#0f1b33` | Body text, headings |
+| `--muted` | `#4a5670` | Secondary text |
+| `--navy` | `#0e2a5c` | Header, dark cards, buttons, contact panel |
+| `--navy-2` | `#163a7a` | Hover on dark surfaces |
+| `--blue` | `#1f5bd6` | Accent text, links, icons (logo blue, darkened for contrast) |
+| `--sky`, `--violet` | `#26a7f3`, `#4627c7` | Gradients only; not for text |
+| `--blue-soft` | `#e8effc` | Icon tiles, tags |
+| `--gold` | `#e3a92b` | Highlights on navy, "Work with us" button, active menu underline |
+| `--bg` | `#f1f4f9` | Page background |
+| `--line` | `#dfe5ef` | Borders |
+| `--on-navy` | `#c9d5ec` | Body text on navy |
 
-- **Fonts:** Manrope for headings and body; Source Serif 4 for intro paragraphs and research
-  titles. Both load from Google Fonts in `src/layouts/Base.astro`.
-- **Shared classes** in `global.css`: `.container`, `.section`, `.h2`, `.eyebrow`, `.lede`,
-  `.section-head`, `.btn` with `.btn-gold`, `.btn-dark` or `.btn-outline`, and `.arrow-link`.
-- **Gold is a background colour, not a text colour on white.** Gold text on white fails
-  accessibility contrast; use gold on dark backgrounds or as a button fill with dark text.
-- **Every layout must work on a phone.** Check at narrow widths in your browser's device toolbar
-  before merging.
+- **Fonts:** Bricolage Grotesque for headings, Manrope for body text. Both load from Google Fonts in
+  `src/layouts/Base.astro`.
+- **Shared classes** in `global.css`: `.content` (main column), `.section`, `.section-title`
+  (heading with a rule), `.section-intro`, `.card`, `.icon-tile`, `.tags`, `.pill`,
+  `.banner-sky|deep|violet|gold`, `.btn` with `.btn-dark` or `.btn-outline`, `.arrow-link`.
+- **Gold is never text on white.** It fails contrast; use it on navy only.
+- **Every layout must work on a phone.** Below 1080px the menu collapses behind a menu button. Check at narrow
+  widths in your browser's device toolbar before merging.
 
 ---
 
@@ -530,25 +580,29 @@ Wait two minutes, then hard-refresh (`Ctrl+Shift+R`). Check that the deploy job 
 
 ## 11. Open to-dos
 
-Items flagged during the work so far that still need real content or a decision:
+Items that still need real content or a decision:
 
-- [ ] **Hero buttons.** Decide on wording and restore "Start an AI project" / "How we use AI", or
-      replace them (see [Restore the hero buttons](#restore-the-hero-buttons)).
-- [ ] **Hero photo.** `src/assets/hero.jpg` is a stock image. Replace it with a real photo of the
-      team at work.
-- [ ] **Busia case-study image.** `src/assets/studies/busia-hero.png` is an AI-generated
-      illustration with a caption burned into the picture. Replace it with a real photo or a
-      figure from the study.
-- [ ] **AI services and use cases.** Confirm that the two AI service descriptions (`services` in
-      `site.ts`) and the "Where we apply AI" list (`AiApproach.astro`) match what we offer.
-- [ ] **An AI-assisted project case study.** Add a case study about a system or tool we built
-      using AI. It is the strongest proof of how we work.
-- [ ] **TB case-study wording.** Written from the manuscript's abstract; the author should review it.
-- [ ] **Partners.** Add any other institutions we have genuinely worked with.
-- [ ] **Team details.** Optionally add a specialism or one-line bio for each founder (`team` in `site.ts`).
-- [ ] **Old copies of the site.** The private repository `ekiru111/insight-africa-ui` and the
-      Lovable project still exist. Delete them, or at least disconnect Lovable, so nobody edits
-      the wrong site.
+- [ ] **Commit this work.** This folder is not a git repository. Connect it to
+      `insightanalyticsafrica-ug/website` (or copy the changes into a fresh clone) and open a pull
+      request.
+- [ ] **TB manuscript.** `public/tb-prediction-mulago-manuscript.pdf` reports different results from
+      the final dissertation and is no longer linked, but it can still be downloaded by URL. Delete
+      it or replace it with a corrected version.
+- [ ] **Malaria report code link.** Check that
+      `github.com/Vivid-Insights/human-agentic-data-analysis` (branch `uganda-malaria`) is public.
+- [ ] **Name spelling.** The team section says "Agweng Phiona"; the papers say "Fiona Agweng".
+      Pick one.
+- [ ] **Background image.** `src/assets/hero-bg.jpg` appears to be AI-generated. That is fine for
+      an abstract background, but consider licensing or commissioning a similar image later.
+- [ ] **AI services.** "AI-powered systems development" (`services` in `site.ts`) overlaps with
+      the "AI in our work" section. Merge or reword it.
+- [ ] **An AI-assisted project.** Add a project about a system or tool we built using AI, such as
+      the field data-quality monitor.
+- [ ] **Partners.** Add any other institutions we have genuinely worked with. Replace the SORUDA
+      logo with the original file from SORUDA when available.
+- [ ] **Team details.** Optionally add a specialism or one-line bio for each founder.
+- [ ] **Old copies of the site.** `F:\Local Disk\Insight_Analytics_Africa\website` (the old Lovable
+      React site), the private repository `ekiru111/insight-africa-ui` and the Lovable project still
+      exist. Delete them, or at least disconnect Lovable, so nobody edits the wrong site.
 - [ ] **Custom domain (optional).** Set `site` to the domain and `base` to `"/"` in
       `astro.config.mjs`, add a `public/CNAME` file containing the domain, and configure DNS.
-      Internal links follow automatically because they use `url()`.

@@ -26,15 +26,14 @@ source must be set to **GitHub Actions**.
 | To change…                                         | Edit                                  |
 | -------------------------------------------------- | ------------------------------------- |
 | Contact details, services, team, values, partners  | `src/data/site.ts`                    |
-| Case studies (home page cards and detail pages)    | `src/data/caseStudies.ts`             |
+| Research projects (home page cards and pages)      | `src/data/caseStudies.ts`             |
 | Colours, fonts, spacing                            | `src/styles/global.css`               |
 | A home page section                                | `src/components/home/*.astro`         |
 | Images                                             | `src/assets/` (optimised at build)    |
 | Downloadable files (PDFs, favicon)                 | `public/`                             |
 
-Adding a case study: add an entry to `caseStudies` in `src/data/caseStudies.ts`. Its page at
-`/case-studies/<slug>/` and its home-page card are generated automatically. The first entry is the
-featured study on the home page.
+Adding a research project: add an entry to `caseStudies` in `src/data/caseStudies.ts`. Its page at
+`/case-studies/<slug>/` and its home-page card are generated automatically.
 
 ## Moving to a custom domain
 

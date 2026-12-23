@@ -1,71 +1,92 @@
 ---
+// "Let's work together" contact panel. Also shown at the end of every research project page.
 import { site } from "../../data/site";
 ---
 
-<section id="contact" class="contact" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="band">
-      <div class="text">
-        <h2 id="contact-title" class="h2">Let's find out what works for your programme.</h2>
-        <p>
-          A first conversation with a founder costs nothing. We'll tell you honestly whether the data can answer your
-          question, and whether we're the right team.
-        </p>
-      </div>
-      <div class="actions">
-        <a href={`mailto:${site.email}`} class="btn btn-dark">Email {site.email}</a>
-        <a href={site.phoneHref} class="phone">Call {site.phone}</a>
-        <p class="loc">{site.location}</p>
-      </div>
+<section id="contact" class="content section" aria-labelledby="contact-title">
+  <div class="panel">
+    <div class="text">
+      <h2 id="contact-title">Let's work together</h2>
+      <p>
+        A first conversation with a founder costs nothing. We'll tell you honestly whether the data can answer your
+        question, and whether we're the right team.
+      </p>
     </div>
+    <ul class="tiles">
+      <li class="wide">
+        <span class="label">Email</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </li>
+      <li>
+        <span class="label">Phone</span>
+        <a href={site.phoneHref}>{site.phone}</a>
+      </li>
+      <li>
+        <span class="label">Based in</span>
+        <span>{site.location}</span>
+      </li>
+    </ul>
   </div>
 </section>
 
 <style>
-  .contact {
-    padding-block: clamp(56px, 7vw, 96px);
-  }
-  .band {
-    background: var(--gold);
-    border-radius: 32px;
-    padding: clamp(32px, 6vw, 80px);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    justify-content: space-between;
+  .panel {
+    background: linear-gradient(135deg, var(--navy) 0%, #12357a 100%);
+    border-radius: 20px;
+    padding: clamp(28px, 4vw, 44px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 28px;
     align-items: center;
   }
-  .text {
-    flex: 1 1 520px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  h2 {
+    font-size: clamp(26px, 2.8vw, 32px);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 12px;
   }
   .text p {
-    color: #2a2614;
-    font-size: 18px;
-    max-width: 620px;
+    color: var(--on-navy);
+    font-size: 15.5px;
   }
-  .actions {
+  .tiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .tiles li {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    max-width: 100%;
-  }
-  .actions .btn {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    text-align: center;
-  }
-  .phone {
-    color: var(--ink);
+    gap: 2px;
+    color: var(--white);
     font-weight: 700;
-    padding-inline: 4px;
+    font-size: 15px;
+    min-width: 0;
   }
-  .loc {
-    color: #2a2614;
-    padding-inline: 4px;
+  .tiles .wide {
+    grid-column: 1 / -1;
+  }
+  .label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .tiles a {
+    color: var(--white);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .tiles a:hover {
+    color: var(--gold);
+    text-decoration: underline;
   }
 </style>

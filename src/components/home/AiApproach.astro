@@ -1,118 +1,77 @@
 ---
-import { aiPrinciples } from "../../data/site";
+// "AI in our work": intro and one card per entry in `aiUses` in src/data/site.ts.
+import { aiUses } from "../../data/site";
 
-const uses = [
-  "Early disease detection",
-  "Outbreak forecasting",
-  "Patient risk stratification",
-  "Targeting scarce resources",
-  "Decision-support dashboards",
-  "Faster analysis and reporting",
+// Stroke icons, one per entry in `aiUses`: database, chart, clipboard.
+const icons = [
+  "M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",
+  "M3 3v18h18 M7 15l4-4 3 3 5-6",
+  "M9 4h6v3H9z M9 5H6v16h12V5h-3 M9 12h6 M9 16h4",
 ];
 ---
 
-<section id="ai" class="section ai" aria-labelledby="ai-title">
-  <div class="container">
-    <div class="intro">
-      <p class="eyebrow">AI in our work</p>
-      <h2 id="ai-title" class="h2">Proven AI tools, applied with care</h2>
-      <p class="lede">
-        We use established AI tools and machine-learning methods to analyse data, build systems and deliver faster.
-        What we add is the discipline to test the results, explain them, and fit them to African data.
-      </p>
-    </div>
+<section id="ai" class="content section" aria-labelledby="ai-title">
+  <h2 id="ai-title" class="section-title">AI in our work</h2>
+  <p class="section-intro">
+    We use AI to make research faster, not to replace the researcher. It takes on the slow, repetitive parts of the
+    work, so our team can spend its time on study design, interpretation and advice. Every output is checked by a
+    person before it reaches you.
+  </p>
 
-    <ol class="principles">
-      {
-        aiPrinciples.map((p, i) => (
-          <li>
+  <ol class="uses">
+    {
+      aiUses.map((u, i) => (
+        <li class="card">
+          <div class="top">
+            <span class="icon-tile">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d={icons[i % icons.length]} />
+              </svg>
+            </span>
             <span class="num">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </li>
-        ))
-      }
-    </ol>
-
-    <div class="uses">
-      <h3>Where we apply AI</h3>
-      <ul>
-        {uses.map((u) => <li>{u}</li>)}
-      </ul>
-    </div>
-  </div>
+          </div>
+          <h3>{u.title}</h3>
+          <p>{u.body}</p>
+        </li>
+      ))
+    }
+  </ol>
 </section>
 
 <style>
-  .ai {
-    background: var(--ink);
-    color: var(--white);
-  }
-  .ai .eyebrow {
-    color: var(--gold);
-  }
-  .intro {
-    max-width: 880px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-bottom: 56px;
-  }
-  .ai .lede {
-    color: var(--on-green);
-  }
-  .principles {
-    list-style: none;
-    margin: 0 0 56px;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 20px;
-  }
-  .principles li {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 22px;
-    padding: clamp(28px, 3vw, 36px);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .num {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--gold);
-  }
-  .principles h3 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: clamp(22px, 2vw, 26px);
-    line-height: 1.25;
-  }
-  .principles p {
-    color: var(--on-green);
-  }
-  .uses h3 {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 18px;
-  }
-  .uses ul {
+  .uses {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
   }
   .uses li {
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    padding: 10px 20px;
-    font-weight: 600;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .num {
+    font-family: var(--font-head);
+    font-weight: 800;
     font-size: 15px;
+    color: var(--blue);
+  }
+  h3 {
+    margin-top: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  p {
+    font-size: 15px;
+    color: var(--muted);
   }
 </style>

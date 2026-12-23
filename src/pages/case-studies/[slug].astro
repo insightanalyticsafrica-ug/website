@@ -1,9 +1,10 @@
 ---
+// One page per research project, opened from the cards in the home page's Research section.
 import type { GetStaticPaths } from "astro";
-import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Contact from "../../components/home/Contact.astro";
 import { caseStudies, type CaseStudy } from "../../data/caseStudies";
+import { isFounder } from "../../data/site";
 import { url } from "../../lib/url";
 
 export const getStaticPaths = (() =>
@@ -18,248 +19,321 @@ const facts = [
   { label: "Study area", value: study.studyArea },
   { label: "Population", value: study.population },
   { label: "Design", value: study.design },
-  { label: "Partners", value: study.partners },
+  { label: "Institutions", value: study.institutions },
 ];
+const others = caseStudies.filter((c) => c.slug !== study.slug);
 ---
 
-<Base title={study.cardTitle} description={study.summary} shareImage={study.image}>
-  <article>
-    <header class="intro">
-      <div class="container">
-        <a href={url("/#research")} class="back">← All research</a>
-        <p class="eyebrow">{study.category}</p>
-        <h1>{study.title}</h1>
-        <p class="lede">{study.summary}</p>
-      </div>
+<Base title={study.cardTitle} description={study.summary}>
+  <article class="content">
+    <a href={url("/#research")} class="back">← All research</a>
+
+    <header class:list={["head", `banner-${study.banner}`]}>
+      <span class="pill">{study.category}</span>
+      <h1>{study.title}</h1>
     </header>
 
-    {
-      study.image && (
-        <div class="container">
-          <Image
-            src={study.image}
-            alt={study.imageAlt ?? ""}
-            widths={[640, 1024, 1280]}
-            sizes="(max-width: 1280px) 100vw, 1216px"
-            loading="eager"
-            class="hero-img"
-          />
-        </div>
-      )
-    }
-
-    <section class="container facts" aria-label="Study details">
-      <dl>
+    <div class="card meta">
+      <p class="authors">
         {
-          facts.map((f) => (
-            <div>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
+          study.authors.map((a, i) => (
+            <>
+              {isFounder(a) ? <strong>{a}</strong> : a}
+              {i < study.authors.length - 1 && ", "}
+            </>
+          ))
+        }
+      </p>
+      <p class="citation">
+        {study.peerReviewed && <span class="reviewed">Peer-reviewed</span>}
+        {study.source}
+      </p>
+      {
+        study.links.length > 0 && (
+          <div class="links">
+            {study.links.map((l, i) => (
+              <a href={l.href} class:list={["btn", i === 0 ? "btn-dark" : "btn-outline"]} rel="noopener" target="_blank">
+                {l.label} ↗
+              </a>
+            ))}
+          </div>
+        )
+      }
+      {study.authors.some(isFounder) && <p class="note">Names in bold are Insight Analytics Africa founders.</p>}
+    </div>
+
+    <ul class="metrics" aria-label="Key numbers">
+      {
+        study.metrics.map((m) => (
+          <li class="card">
+            <span class="value">{m.value}</span>
+            <span class="label">{m.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="layout">
+      <section class="card abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        {
+          study.abstract.map((s) => (
+            <div class="part">
+              <h3>{s.heading}</h3>
+              <p>{s.body}</p>
             </div>
           ))
         }
-      </dl>
-      <ul class="metrics" aria-label="Key numbers">
+        {study.abstractNote && <p class="small">{study.abstractNote}</p>}
+      </section>
+
+      <aside class="side">
+        <section class="card takeaway" aria-labelledby="takeaway-title">
+          <h2 id="takeaway-title">Why it matters</h2>
+          <p>{study.takeaway}</p>
+        </section>
+        <dl class="card facts">
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <ul class="tags">
+          {study.tags.map((t) => <li>{t}</li>)}
+        </ul>
+      </aside>
+    </div>
+
+    <nav class="more" aria-labelledby="more-title">
+      <h2 id="more-title" class="section-title">More research</h2>
+      <ul>
         {
-          study.metrics.map((m) => (
+          others.map((c) => (
             <li>
-              <span class="value">{m.value}</span>
-              <span class="label">{m.label}</span>
+              <a href={url(`/case-studies/${c.slug}/`)} class="card">
+                <span class:list={["dot", `banner-${c.banner}`]} aria-hidden="true" />
+                <span>
+                  <span class="cat">{c.category}</span>
+                  <span class="t">{c.cardTitle}</span>
+                </span>
+              </a>
             </li>
           ))
         }
       </ul>
-    </section>
-
-    <div class="container prose">
-      {
-        study.sections.map((s) => (
-          <section>
-            <h2>{s.heading}</h2>
-            {s.body.map((p) => (
-              <p>{p}</p>
-            ))}
-          </section>
-        ))
-      }
-
-      {
-        study.figures && study.figures.length > 0 && (
-          <section>
-            <h2>Figures</h2>
-            <div class="figures">
-              {study.figures.map((f) => (
-                <figure>
-                  <Image src={f.image} alt={f.alt} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 400px" />
-                  <figcaption>{f.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        )
-      }
-
-      {
-        (study.pdf || study.code) && (
-          <div class="resources">
-            {study.pdf && (
-              <a href={url(study.pdf)} class="btn btn-dark" download>
-                Download the manuscript (PDF)
-              </a>
-            )}
-            {study.code && (
-              <a href={study.code} class="btn btn-outline" rel="noopener">
-                View the code on GitHub
-              </a>
-            )}
-          </div>
-        )
-      }
-    </div>
+    </nav>
   </article>
 
   <Contact />
 </Base>
 
 <style>
-  .intro {
-    padding-block: clamp(48px, 7vw, 88px) 40px;
-  }
-  .intro .container {
-    max-width: 1000px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
   .back {
+    display: inline-block;
+    margin-bottom: 16px;
     font-weight: 700;
+    font-size: 15px;
     text-decoration: none;
-    width: fit-content;
   }
   .back:hover {
     text-decoration: underline;
   }
+  .head {
+    border-radius: var(--radius);
+    padding: clamp(24px, 4vw, 40px);
+    padding-top: clamp(48px, 7vw, 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
   h1 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: clamp(30px, 4vw, 50px);
-    line-height: 1.12;
-    letter-spacing: -0.01em;
+    color: var(--white);
+    font-weight: 800;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    max-width: 900px;
+    text-shadow: 0 1px 12px rgba(14, 42, 92, 0.35);
   }
-  .hero-img {
-    width: 100%;
-    max-height: 520px;
-    object-fit: cover;
-    border-radius: 28px;
+  .meta {
+    margin-top: 16px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-  .facts {
+  .authors {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .authors strong {
+    color: var(--ink);
+  }
+  .citation {
+    font-size: 14.5px;
+  }
+  .links {
+    margin-top: 8px;
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
-    padding-block: 48px;
+    gap: 10px;
   }
-  dl {
-    flex: 2 1 520px;
-    min-width: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 16px;
-  }
-  dl div {
-    background: var(--soft);
-    border-radius: 18px;
-    padding: 22px 24px;
-  }
-  dt {
+  .note,
+  .small {
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--green-2);
-    margin-bottom: 6px;
-  }
-  dd {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.5;
+    color: var(--muted);
   }
   .metrics {
-    flex: 1 1 320px;
     list-style: none;
-    margin: 0;
+    margin: 16px 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
   }
   .metrics li {
-    background: var(--green);
-    color: var(--white);
-    border-radius: 18px;
-    padding: 20px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
   .value {
-    font-size: clamp(26px, 2.6vw, 34px);
+    font-family: var(--font-head);
+    font-size: clamp(24px, 2.4vw, 30px);
     font-weight: 800;
-    color: var(--gold);
     line-height: 1.1;
+    color: var(--navy);
   }
   .label {
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.4;
-    color: var(--on-green);
-  }
-  .prose {
-    max-width: 860px;
-    padding-bottom: 32px;
-  }
-  .prose section {
-    margin-bottom: 48px;
-  }
-  .prose h2 {
-    font-size: clamp(26px, 2.6vw, 32px);
-    font-weight: 800;
-    letter-spacing: -0.015em;
-    margin-bottom: 16px;
-  }
-  .prose p {
     color: var(--muted);
-    font-size: 18px;
-    line-height: 1.7;
   }
-  .prose p + p {
-    margin-top: 16px;
-  }
-  .figures {
+  .layout {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 24px;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
   }
-  figure {
-    margin: 0;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--white);
-  }
-  figure :global(img) {
-    width: 100%;
-    padding: 16px;
-  }
-  figcaption {
-    border-top: 1px solid var(--line);
-    padding: 14px 18px;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-  .resources {
+  .abstract {
+    padding: clamp(22px, 3vw, 32px);
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .abstract h2,
+  .takeaway h2 {
+    font-size: 21px;
+    font-weight: 800;
+  }
+  .part h3 {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .part p {
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .takeaway {
+    background: var(--navy);
+    border-color: var(--navy);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .takeaway h2 {
+    color: var(--white);
+    font-size: 18px;
+  }
+  .takeaway p {
+    color: var(--on-navy);
+    font-size: 15px;
+  }
+  .facts {
+    margin: 0;
+    padding: 6px 22px;
+  }
+  .facts div {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts div:last-child {
+    border-bottom: 0;
+  }
+  dt {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 2px;
+  }
+  dd {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .more {
+    margin-top: 48px;
+  }
+  .more ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+  }
+  .more a {
+    height: 100%;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .more a:hover .t {
+    color: var(--blue);
+  }
+  .dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    flex: none;
+  }
+  .cat {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .t {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

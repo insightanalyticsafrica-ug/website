@@ -12,6 +12,15 @@ npm-debug.log*
 .env
 .env.*
 
+# local reference material, not part of the site: source papers (journal PDFs may not be
+# re-hosted) and design screenshots / mock-ups
+research_projects/
+demos/
+
+# local Python virtual environments (not used to build the site)
+venv/
+.venv/
+
 # OS / editor
 .DS_Store
 .vscode/*
