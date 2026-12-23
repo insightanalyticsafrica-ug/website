@@ -475,8 +475,8 @@ The repository's **Settings → Pages → Source** must stay set to **GitHub Act
 | `rebuild` | #1 | Replaced the Lovable site with the Astro site | Merged |
 | `fix-deploy-node` | #2 | Fixed the failing deploy (Node version) | Merged |
 | `ai-positioning` | #3 | Repositioned the site around AI | Merged |
-| `ai-tone` | — | Corrected the AI wording, hid the hero buttons, added this documentation | Awaiting merge |
-| — | — | Redesign in the personal-site style, research rebuilt from final papers (step 9) | Not yet committed |
+| `ai-tone` | — | Corrected the AI wording, hid the hero buttons, added this documentation | Included in `redesign-research-update` |
+| `redesign-research-update` | — | Redesign, research rebuilt from final papers, partner logos, clean-up (steps 9–10) | Awaiting pull request and merge |
 
 Merged branches can be deleted on GitHub; their history stays in `main`.
 
@@ -563,7 +563,7 @@ A running `npm run dev` server or an editor is holding files open. Stop the dev 
 **Git says "detected dubious ownership in repository" (Windows, external or F: drive).**
 Run once, with your own folder path:
 ```sh
-git config --global --add safe.directory "F:/Local Disk/Insight_Analytics_Africa/web_project/insight-africa-ui"
+git config --global --add safe.directory "F:/Local Disk/Insight_Analytics_Africa/web_project"
 ```
 
 **`git push` asks for a password or is rejected.**
@@ -582,9 +582,9 @@ Wait two minutes, then hard-refresh (`Ctrl+Shift+R`). Check that the deploy job 
 
 Items that still need real content or a decision:
 
-- [ ] **Commit this work.** This folder is not a git repository. Connect it to
-      `insightanalyticsafrica-ug/website` (or copy the changes into a fresh clone) and open a pull
-      request.
+- [ ] **Merge the redesign.** Open a pull request from `redesign-research-update` into `main`
+      on GitHub and merge it. The local folder `web_project` is now connected to the repository.
+      Afterwards, delete the merged `ai-tone` branch on GitHub.
 - [ ] **TB manuscript.** `public/tb-prediction-mulago-manuscript.pdf` reports different results from
       the final dissertation and is no longer linked, but it can still be downloaded by URL. Delete
       it or replace it with a corrected version.
