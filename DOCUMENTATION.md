@@ -179,6 +179,14 @@ were restored with new wording in step 9.
 - Reproducibility checked: a fresh copy installed with `npm ci` from `package-lock.json` builds with
   0 errors, 0 warnings, 0 hints, and all 140 internal links and anchors in the built site resolve.
 
+### Step 11. Old TB manuscript removed, name spelling settled (23 December 2026)
+
+- Deleted `public/tb-prediction-mulago-manuscript.pdf`, whose results (XGBoost best) contradicted
+  the final dissertation. It is no longer downloadable from the site.
+- Name spelling: the surname is **Agweng** everywhere. The team section uses "Agweng Phiona";
+  research author lists keep "Fiona Agweng" as printed in the published papers, because citations
+  must match the journal.
+
 ---
 
 ## 2. Decisions and why we made them
@@ -274,8 +282,7 @@ underlines the menu link of the section in view in gold.
 ├── README.md                      Short introduction, points here
 ├── public/                        Files served as-is (no processing)
 │   ├── favicon.ico
-│   ├── robots.txt               Lets search engines read the site (effective on a custom domain)
-│   └── tb-prediction-mulago-manuscript.pdf   Older TB manuscript, no longer linked
+│   └── robots.txt               Lets search engines read the site (effective on a custom domain)
 └── src/
     ├── assets/                    Images, optimised automatically at build time
     │   ├── hero-bg.jpg            Opening-section background and default social-share image
@@ -476,7 +483,8 @@ The repository's **Settings → Pages → Source** must stay set to **GitHub Act
 | `fix-deploy-node` | #2 | Fixed the failing deploy (Node version) | Merged |
 | `ai-positioning` | #3 | Repositioned the site around AI | Merged |
 | `ai-tone` | — | Corrected the AI wording, hid the hero buttons, added this documentation | Included in `redesign-research-update` |
-| `redesign-research-update` | — | Redesign, research rebuilt from final papers, partner logos, clean-up (steps 9–10) | Awaiting pull request and merge |
+| `redesign-research-update` | #4 | Redesign, research rebuilt from final papers, partner logos, clean-up (steps 9–10) | Merged |
+| `remove-old-tb-manuscript` | — | Deleted the outdated TB manuscript PDF; closed the name-spelling to-do | Awaiting pull request and merge |
 
 Merged branches can be deleted on GitHub; their history stays in `main`.
 
@@ -582,16 +590,10 @@ Wait two minutes, then hard-refresh (`Ctrl+Shift+R`). Check that the deploy job 
 
 Items that still need real content or a decision:
 
-- [ ] **Merge the redesign.** Open a pull request from `redesign-research-update` into `main`
-      on GitHub and merge it. The local folder `web_project` is now connected to the repository.
-      Afterwards, delete the merged `ai-tone` branch on GitHub.
-- [ ] **TB manuscript.** `public/tb-prediction-mulago-manuscript.pdf` reports different results from
-      the final dissertation and is no longer linked, but it can still be downloaded by URL. Delete
-      it or replace it with a corrected version.
+- [ ] **Delete merged branches** on GitHub (`ai-tone`, `redesign-research-update` and other
+      merged branches). Their history stays in `main`.
 - [ ] **Malaria report code link.** Check that
       `github.com/Vivid-Insights/human-agentic-data-analysis` (branch `uganda-malaria`) is public.
-- [ ] **Name spelling.** The team section says "Agweng Phiona"; the papers say "Fiona Agweng".
-      Pick one.
 - [ ] **Background image.** `src/assets/hero-bg.jpg` appears to be AI-generated. That is fine for
       an abstract background, but consider licensing or commissioning a similar image later.
 - [ ] **AI services.** "AI-powered systems development" (`services` in `site.ts`) overlaps with
