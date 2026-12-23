@@ -10,7 +10,7 @@ import { url } from "../../lib/url";
 // Every number here is counted from the data files, so it stays true as content changes.
 const papers = caseStudies.filter((c) => c.peerReviewed).length;
 const stats = [
-  { value: team.length, label: "Founders who do the work themselves" },
+  { value: team.length, label: "Biostatisticians who do the work themselves" },
   { value: papers, label: `Peer-reviewed journal ${papers === 1 ? "paper" : "papers"}` },
   { value: caseStudies.length, label: "Research projects on this site" },
   { value: services.length, label: "Services, from AI to M&E" },

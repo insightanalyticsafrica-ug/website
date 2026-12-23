@@ -124,15 +124,27 @@ export const values = [
   },
 ];
 
-// Founders, in display order. Write names surname first: the first word is used by isFounder()
-// below to put founders in bold in research author lists.
-export type Member = { name: string; role: string; photo: ImageMetadata };
+// The team, in display order, with each person's position. Write names surname first: the first
+// word is used by isTeamMember() below to put team members in bold in research author lists.
+export type Member = {
+  name: string;
+  /** Position in the organisation. */
+  role: string;
+  /** Optional second line under the position, e.g. a specialism. */
+  focus?: string;
+  photo: ImageMetadata;
+};
 
 export const team: Member[] = [
-  { name: "Ekiru Ernest Ochepa", role: "Founder", photo: ernest },
-  { name: "Munyole Samuel", role: "Co-Founder", photo: samuel },
-  { name: "Ikoona Edward", role: "Co-Founder", photo: edward },
-  { name: "Agweng Fiona", role: "Co-Founder", photo: fiona },
+  {
+    name: "Ekiru Ernest Ochepa",
+    role: "Founder & Executive Director",
+    focus: "Data Science & AI Lead",
+    photo: ernest,
+  },
+  { name: "Munyole Samuel", role: "Data & Field Operations Lead", photo: samuel },
+  { name: "Ikoona Edward", role: "Monitoring, Evaluation & Learning Lead", photo: edward },
+  { name: "Agweng Fiona", role: "Research & Study Design Lead", photo: fiona },
 ];
 
 // Partner logos for the scrolling slideshow, in this order. Logos live in src/assets/partners/ and
@@ -146,10 +158,10 @@ export const partners: Partner[] = [
   { name: "Infectious Diseases Research Collaboration (IDRC)", logo: idrcLogo },
 ];
 
-// True if an author's name contains a founder's surname, e.g. "Fiona Agweng" matches "Agweng Fiona".
-const founderSurnames = team.map((m) => m.name.split(" ")[0].toLowerCase());
-export const isFounder = (author: string) =>
+// True if an author's name contains a team member's surname, e.g. "Fiona Agweng" matches "Agweng Fiona".
+const teamSurnames = team.map((m) => m.name.split(" ")[0].toLowerCase());
+export const isTeamMember = (author: string) =>
   author
     .toLowerCase()
     .split(/\s+/)
-    .some((word) => founderSurnames.includes(word));
+    .some((word) => teamSurnames.includes(word));

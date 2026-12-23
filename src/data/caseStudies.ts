@@ -2,7 +2,21 @@
 // page at /case-studies/<slug>/ (the URL keeps the old "case-studies" name so shared links still
 // work). Numbers and abstracts must match the final source paper exactly.
 
+import type { ImageMetadata } from "astro";
+import kampalaSkyline from "../assets/studies/kampala-skyline.jpg";
+import motherBabyNet from "../assets/studies/mother-baby-bed-net.jpg";
+import lungsIllustration from "../assets/studies/lungs-illustration.jpg";
+import indoorSpraying from "../assets/studies/indoor-spraying.jpg";
+
 export type Banner = "sky" | "deep" | "violet" | "gold";
+
+/** A picture for the card banner, the page header and the share image. */
+export type StudyImage = {
+  src: ImageMetadata;
+  alt: string;
+  /** CSS object-position: which part stays in view when the picture is cropped to a banner. */
+  position?: string;
+};
 
 export type CaseStudy = {
   slug: string;
@@ -16,8 +30,9 @@ export type CaseStudy = {
   summary: string;
   /** Methods and tools, shown as small tags. */
   tags: string[];
-  /** Colour of the card's banner. */
+  /** Colour of the card's banner, used when there is no image (and behind it while it loads). */
   banner: Banner;
+  image?: StudyImage;
   authors: string[];
   /** Where it appeared, e.g. "BMC Public Health (2026) 26:3703". */
   source: string;
@@ -50,6 +65,11 @@ export const caseStudies: CaseStudy[] = [
       "Across Kampala's five divisions, fine particulate air pollution (PM2.5) and location were the main drivers of asthma, COPD and pneumonia cases from 2021 to 2024. Pneumonia peaked in the rainy seasons.",
     tags: ["Spatio-temporal GAM", "R", "DHIS2", "Air quality"],
     banner: "sky",
+    image: {
+      src: kampalaSkyline,
+      alt: "Kampala city centre seen from above: office towers, busy streets and a hazy sky",
+      position: "50% 35%",
+    },
     authors: [
       "Fiona Agweng",
       "Lynn Atuyambe",
@@ -118,6 +138,11 @@ export const caseStudies: CaseStudy[] = [
       "Following 640 infants for a year, we found that the malaria prevention drug their mothers took in pregnancy (IPTp-DP or IPTp-SP) made no significant difference to repeat malaria. Maternal education, maternal age and distance to a health facility did.",
     tags: ["Survival analysis", "Conditional frailty model", "Trial data"],
     banner: "deep",
+    image: {
+      src: motherBabyNet,
+      alt: "A mother smiling at her baby on a bed under a blue mosquito net",
+      position: "30% 25%",
+    },
     authors: [
       "Edward Ikoona",
       "Adoke Yeka",
@@ -180,6 +205,11 @@ export const caseStudies: CaseStudy[] = [
       "We compared four machine-learning models on 529 patient records. Logistic regression gave the best and most stable results (F1-score 78%) and its reasoning can be shown to clinicians. Male sex and urban residence were the main predictors.",
     tags: ["Logistic regression", "Random forest", "XGBoost", "SMOTE"],
     banner: "violet",
+    image: {
+      src: lungsIllustration,
+      alt: "Illustration of human lungs glowing orange against a dark blue background",
+      position: "50% 40%",
+    },
     authors: ["Ekiru Ernest Ochepa"],
     source: "Research project, Makerere University School of Public Health, 2025",
     peerReviewed: false,
@@ -225,6 +255,11 @@ export const caseStudies: CaseStudy[] = [
       "Using the national Malaria Indicator Survey and satellite data, we found that indoor spraying and finished roofs go with less malaria in young children. In our transmission model, spraying 90% of children brought transmission below 1 in 12 of 15 regions.",
     tags: ["Survey-weighted regression", "Google Earth Engine", "Transmission model"],
     banner: "gold",
+    image: {
+      src: indoorSpraying,
+      alt: "A spray operator in protective gear spraying insecticide on the wall of a mud-walled, grass-thatched home",
+      position: "60% 30%",
+    },
     authors: ["Ekiru Ernest Ochepa"],
     source: "Research project, CoRE AI, December 2026",
     peerReviewed: false,
