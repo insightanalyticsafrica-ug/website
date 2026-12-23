@@ -163,8 +163,9 @@ were restored with new wording in step 9.
 - **Partners shown as a scrolling logo slideshow**, in this order: SORUDA (new), Makerere University School of Public
   Health, IDRC. The SORUDA logo was cropped from a screenshot of soruda.org; ask SORUDA for the
   original file for a sharper version.
-- **Home page numbers** (team members, peer-reviewed papers, projects, services) are counted from the
-  data files, so they stay true when content changes.
+- **Home page numbers** (peer-reviewed papers, projects, services) are counted from the data
+  files, so they stay true when content changes. The fourth, "15 regions of Uganda covered by our
+  research", is typed in `src/components/home/Hero.astro`: it comes from the under-5 malaria study.
 
 ### Step 10. Code review and clean-up (23 December 2026)
 
@@ -209,6 +210,8 @@ were restored with new wording in step 9.
   "Data Science & AI Lead" as a second line), Data & Field Operations Lead, Monitoring,
   Evaluation & Learning Lead, Research & Study Design Lead. "Founders" elsewhere on the site
   became "team" or "us".
+- The home page's first number, team size, became "15 regions of Uganda covered by our research",
+  since "Our team" already shows the four of us.
 
 ---
 
