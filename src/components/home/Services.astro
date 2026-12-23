@@ -1,4 +1,5 @@
 ---
+// "What we do": one card per service from `services` in src/data/site.ts, plus a contact card.
 import { services } from "../../data/site";
 import { url } from "../../lib/url";
 
@@ -12,101 +13,65 @@ const icons = [
 ];
 ---
 
-<section id="services" class="section services" aria-labelledby="services-title">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">What we do</p>
-        <h2 id="services-title" class="h2">AI at the core of everything we deliver</h2>
-      </div>
-      <p>Every engagement is led by a founding biostatistician, from the first model to the final briefing.</p>
-    </div>
-    <div class="grid">
-      {
-        services.map((s, i) => (
-          <article class:list={{ lead: i === 0 }}>
-            <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<section id="services" class="content section" aria-labelledby="services-title">
+  <h2 id="services-title" class="section-title">What we do</h2>
+  <div class="grid">
+    {
+      services.map((s, i) => (
+        <article class="card">
+          <span class="icon-tile">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d={icons[i]} />
             </svg>
-            <h3>{s.title}</h3>
-            <p>{s.body}</p>
-          </article>
-        ))
-      }
-      <article class="cta">
-        <p class="cta-text">Not sure which service fits? Tell us the decision you need to make.</p>
-        <a href={url("/#contact")} class="arrow-link">Start a conversation →</a>
-      </article>
-    </div>
+          </span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </article>
+      ))
+    }
+    <article class="card cta">
+      <h3>Not sure which fits?</h3>
+      <p>Tell us the decision you need to make, and we'll tell you honestly whether the data can answer it.</p>
+      <a href={url("/#contact")} class="arrow-link">Start a conversation →</a>
+    </article>
   </div>
 </section>
 
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
   }
   article {
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 32px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-  }
-  svg {
-    color: var(--green-2);
+    gap: 10px;
   }
   h3 {
-    font-size: 21px;
+    margin-top: 8px;
+    font-size: 18px;
     font-weight: 700;
+    line-height: 1.3;
   }
-  article p {
+  p {
+    font-size: 15px;
     color: var(--muted);
   }
-  .lead {
-    background: var(--green);
-    border-color: var(--green);
+  .cta {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .cta h3 {
+    margin-top: 0;
     color: var(--white);
   }
-  .lead svg {
-    color: var(--gold);
-  }
-  .lead h3 {
-    font-size: clamp(22px, 2.2vw, 26px);
-  }
-  .lead p {
-    color: var(--on-green);
-  }
-  /* Wide screens: lead service spans two columns, the CTA becomes a full-width band. */
-  @media (min-width: 900px) {
-    .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .lead {
-      grid-column: span 2;
-    }
-    .cta {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-  }
-  .cta {
-    background: var(--gold);
-    border-color: var(--gold);
-    justify-content: space-between;
-    gap: 24px;
-  }
-  .cta .cta-text {
-    font-family: var(--font-serif);
-    font-size: 24px;
-    line-height: 1.35;
-    color: var(--ink);
+  .cta p {
+    color: var(--on-navy);
   }
   .cta a {
-    color: var(--ink);
+    margin-top: auto;
+    color: var(--gold);
   }
 </style>

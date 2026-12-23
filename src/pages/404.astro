@@ -1,13 +1,14 @@
 ---
+// Shown for any address that doesn't exist. GitHub Pages serves dist/404.html automatically.
 import Base from "../layouts/Base.astro";
 import { url } from "../lib/url";
 ---
 
 <Base title="Page not found">
-  <section class="section">
-    <div class="container wrap">
+  <section class="content section">
+    <div class="card wrap">
       <p class="eyebrow">404</p>
-      <h1 class="h2">We couldn't find that page.</h1>
+      <h1>We couldn't find that page.</h1>
       <p class="lede">It may have moved when we rebuilt the site.</p>
       <div class="links">
         <a href={url("/")} class="btn btn-dark">Go to the home page</a>
@@ -19,15 +20,21 @@ import { url } from "../lib/url";
 
 <style>
   .wrap {
-    max-width: 760px;
+    max-width: 680px;
+    padding: clamp(28px, 4vw, 44px);
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
+  }
+  h1 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
   }
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 6px;
   }
 </style>

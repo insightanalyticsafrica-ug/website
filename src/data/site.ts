@@ -1,27 +1,37 @@
+// Site-wide content: contact details, menu, services, AI uses, how we work, mission, vision,
+// values, team and partners. Most wording on the home page is edited here, not in the components.
+// Research projects live separately in caseStudies.ts.
+
 import type { ImageMetadata } from "astro";
 import ernest from "../assets/team/ernest-ekiru.png";
 import samuel from "../assets/team/samuel-munyole.png";
 import edward from "../assets/team/edward-ikoona.png";
 import phiona from "../assets/team/phiona-agweng.jpg";
+import sorudaLogo from "../assets/partners/soruda.png";
+import makerereLogo from "../assets/partners/makerere-sph.png";
+import idrcLogo from "../assets/partners/idrc.png";
 
+// Name, description (used by search engines and link previews) and contact details.
 export const site = {
   name: "Insight Analytics Africa",
   description:
-    "An AI-first analytics startup in Kampala, Uganda. We use AI and machine learning to build models, systems and decision tools for health and development, backed by the statistical rigour to prove they work.",
+    "A data analytics and research organisation in Kampala, Uganda. We use AI tools and machine learning to analyse data, build systems and deliver research for health and development, and we check every result before anyone relies on it.",
   email: "insightanalyticsafrica@gmail.com",
   phone: "+256 784 013 274",
   phoneHref: "tel:+256784013274",
   location: "Kampala, Uganda",
 };
 
+// Top menu. "Work with us" (to #contact) is added after these in src/components/Header.astro.
 export const navLinks = [
-  { label: "Our AI", href: "/#ai" },
-  { label: "Services", href: "/#services" },
+  { label: "What we do", href: "/#services" },
+  { label: "AI in our work", href: "/#ai" },
   { label: "Research", href: "/#research" },
   { label: "About", href: "/#about" },
   { label: "Team", href: "/#team" },
 ];
 
+// "How we work": four numbered steps, in order.
 export const steps = [
   {
     title: "Frame the problem",
@@ -41,7 +51,8 @@ export const steps = [
   },
 ];
 
-// The first service is the headline offer and is shown larger on the home page.
+// "What we do": one card per service, in this order. Each card's icon is set by position in
+// src/components/home/Services.astro, so reorder the icons there if you reorder these.
 export const services = [
   {
     title: "AI & machine learning solutions",
@@ -65,21 +76,24 @@ export const services = [
   },
 ];
 
-export const aiPrinciples = [
+// "AI in our work": the three main ways we use AI to speed up research. Icons are set by position
+// in src/components/home/AiApproach.astro.
+export const aiUses = [
   {
-    title: "Validated, not just accurate",
-    body: "Every model is tested on data it has never seen. In our TB study, XGBoost scored highest in testing, but logistic regression held up best on new patients, so that is what we recommended.",
+    title: "Data management",
+    body: "AI helps us build pipelines that pull survey data straight from KoboToolbox, clean it, and flag problems such as duplicates, impossible GPS points and rushed interviews while fieldwork is still running. Data that used to take weeks to clean is ready for analysis in days.",
   },
   {
-    title: "Explainable to decision-makers",
-    body: "Clinicians, programme managers and funders need to know why a model flags a case. We favour models whose reasoning can be shown, and we show it.",
+    title: "Analysis and modelling",
+    body: "AI helps us write and check analysis code, so we can compare several models side by side and test them on data they have never seen, in the time one model used to take. Every result is still checked by one of us before anyone relies on it.",
   },
   {
-    title: "Built for African data",
-    body: "Models trained and tested on local survey, clinical and climate data, designed to run where connectivity, budgets and staff time are limited.",
+    title: "M&E tools and reporting",
+    body: "AI speeds up designing data collection tools and indicator frameworks, and drafting summary tables, charts and first-draft reports. Our team then reviews and finalises every report.",
   },
 ];
 
+// About section: mission, vision and values.
 export const mission = {
   title: "Turning data into impact",
   body: "To transform Africa's data into actionable insights that drive evidence-based decisions, improve public health, and empower communities.",
@@ -90,6 +104,7 @@ export const vision = {
   body: "To be Africa's leading hub for data-driven innovation, where analytics and research fuel sustainable development, resilient health systems, and inclusive growth across the continent.",
 };
 
+// Icons are set by position in src/components/home/About.astro.
 export const values = [
   {
     title: "Precision",
@@ -109,6 +124,8 @@ export const values = [
   },
 ];
 
+// Founders, in display order. Write names surname first: the first word is used by isFounder()
+// below to put founders in bold in research author lists.
 export type Member = { name: string; role: string; photo: ImageMetadata };
 
 export const team: Member[] = [
@@ -118,8 +135,21 @@ export const team: Member[] = [
   { name: "Agweng Phiona", role: "Co-Founder", photo: phiona },
 ];
 
-// Only list institutions you have actually worked with; visitors and funders do check.
-export const partners = [
-  "Makerere University School of Public Health",
-  "Infectious Diseases Research Collaboration (IDRC)",
+// Partner logos for the scrolling slideshow, in this order. Logos live in src/assets/partners/ and
+// the name is the logo's alt text. Only list institutions we have actually worked with: visitors
+// and funders do check.
+export type Partner = { name: string; logo: ImageMetadata };
+
+export const partners: Partner[] = [
+  { name: "SORUDA", logo: sorudaLogo },
+  { name: "Makerere University School of Public Health", logo: makerereLogo },
+  { name: "Infectious Diseases Research Collaboration (IDRC)", logo: idrcLogo },
 ];
+
+// True if an author's name contains a founder's surname, e.g. "Fiona Agweng" matches "Agweng Phiona".
+const founderSurnames = team.map((m) => m.name.split(" ")[0].toLowerCase());
+export const isFounder = (author: string) =>
+  author
+    .toLowerCase()
+    .split(/\s+/)
+    .some((word) => founderSurnames.includes(word));

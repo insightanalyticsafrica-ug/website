@@ -1,9 +1,11 @@
 {
   "name": "insight-analytics-africa-website",
+  "description": "Insight Analytics Africa website, a static Astro site deployed to GitHub Pages.",
   "type": "module",
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "check": "astro check",
     "build": "astro check && astro build",
     "preview": "astro preview"
   },

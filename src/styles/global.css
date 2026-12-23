@@ -1,21 +1,33 @@
+/*
+ * Design modelled on Ernest's personal site: light page, white cards and gold
+ * highlights, with its teal swapped for the blues in the logo (src/assets/mark.png):
+ * sky #26a7f3, mid blue #2f69e2, deep swoosh #154d9b, violet #4627c7.
+ */
 :root {
-  --ink: #14201b;
-  --muted: #3e4b45;
-  --green: #0f3d2e;
-  --green-2: #1c6b50;
-  --gold: #e3a92b;
-  --soft: #f1f5f2;
-  --research-bg: #f3f6f4;
-  --line: #dde5e0;
-  --on-green: #d3e2da;
+  --ink: #0f1b33; /* body text, headings */
+  --muted: #4a5670; /* secondary text */
+  --navy: #0e2a5c; /* sidebar, dark panels (deepened logo swoosh) */
+  --navy-2: #163a7a; /* lighter dark surface, hover */
+  --blue: #1f5bd6; /* accent text, links, icons (logo blue, darkened for contrast on white) */
+  --sky: #26a7f3; /* logo sky blue: gradients only, too light for text on white */
+  --violet: #4627c7; /* logo violet: gradients only */
+  --blue-soft: #e8effc; /* icon tiles, tags */
+  --gold: #e3a92b; /* highlights on navy, buttons; never text on white */
+  --bg: #f1f4f9; /* page background */
+  --card: #ffffff;
+  --line: #dfe5ef;
+  --on-navy: #c9d5ec; /* body text on navy */
   --white: #ffffff;
 
   --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-head: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
 
-  --container: 1280px;
-  --gutter: clamp(16px, 4vw, 32px);
-  --header-h: 80px;
+  --content: 1160px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --header-h: 72px;
+  --main-top: clamp(28px, 5vw, 56px); /* space between the header and the page content */
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(15, 27, 51, 0.04), 0 6px 20px -8px rgba(15, 27, 51, 0.1);
 }
 
 *,
@@ -36,11 +48,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -51,10 +63,10 @@ img {
 }
 
 a {
-  color: var(--green);
+  color: var(--blue);
 }
 a:hover {
-  color: var(--green-2);
+  color: var(--navy);
 }
 
 :focus-visible {
@@ -62,7 +74,7 @@ a:hover {
   outline-offset: 3px;
 }
 
-/* Keep section headings clear of the sticky header when jumping to #anchors. */
+/* Keep headings clear of the sticky header when jumping to #anchors. */
 [id] {
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
@@ -70,70 +82,161 @@ a:hover {
 h1,
 h2,
 h3,
+h4,
 p {
   margin: 0;
 }
 
-.container {
-  max-width: var(--container);
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+}
+
+/* The centred main column. */
+.content {
+  max-width: var(--content);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
 .section {
-  padding-block: clamp(72px, 9vw, 112px);
+  padding-block: 36px;
 }
 
-.h2 {
+/* Section title with a rule running to the right, as on the personal site. */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: clamp(21px, 2vw, 24px);
   font-weight: 800;
-  font-size: clamp(32px, 3.8vw, 52px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.section-intro {
+  color: var(--muted);
+  max-width: 720px;
+  margin: -6px 0 24px;
 }
 
 .eyebrow {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--green-2);
+  color: var(--blue);
 }
 
 .lede {
-  font-family: var(--font-serif);
-  font-size: clamp(19px, 1.6vw, 22px);
-  line-height: 1.5;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.7;
   color: var(--muted);
 }
 
-.section-head {
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.icon-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 24px 32px;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 48px;
+  gap: 8px;
 }
-.section-head > :first-child {
-  flex: 1 1 520px;
-  min-width: 0;
+.tags li {
+  background: var(--blue-soft);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 600;
 }
-.section-head > p {
-  flex: 1 1 340px;
-  color: var(--muted);
+
+/* White pill label, used on card banners. */
+.pill {
+  display: inline-block;
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Where a research project appeared, with an optional "Peer-reviewed" badge. */
+.citation {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--blue);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.reviewed {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+
+/* Gradient banners in the logo's colours, for research cards and pages. */
+.banner-sky {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--sky) 100%);
+}
+.banner-deep {
+  background: linear-gradient(135deg, var(--navy) 0%, #2f69e2 100%);
+}
+.banner-violet {
+  background: linear-gradient(135deg, #2f69e2 0%, var(--violet) 100%);
+}
+.banner-gold {
+  background: linear-gradient(135deg, #154d9b 0%, #4f86d9 55%, var(--gold) 100%);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 12px 26px;
-  border-radius: 999px;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   text-decoration: none;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn-dark {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn-dark:hover {
+  background: var(--navy-2);
+  color: var(--white);
 }
 .btn-gold {
   background: var(--gold);
@@ -144,24 +247,18 @@ p {
   color: var(--ink);
 }
 .btn-outline {
-  border: 1.5px solid var(--ink);
-  color: var(--ink);
+  background: var(--card);
+  border-color: var(--navy);
+  color: var(--navy);
 }
 .btn-outline:hover {
-  background: var(--ink);
-  color: var(--white);
-}
-.btn-dark {
-  background: var(--ink);
-  color: var(--white);
-}
-.btn-dark:hover {
-  background: var(--green);
+  background: var(--navy);
   color: var(--white);
 }
 
 .arrow-link {
   font-weight: 700;
+  font-size: 15px;
   text-decoration: none;
 }
 .arrow-link:hover {

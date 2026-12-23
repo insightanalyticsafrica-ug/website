@@ -1,46 +1,96 @@
 ---
+// Partner logos as a continuously scrolling slideshow. It pauses on hover,
+// and stays still (as a plain row) for visitors who have asked their device to reduce motion.
+import { Image } from "astro:assets";
 import { partners } from "../../data/site";
+
+// One "lap" of the slideshow must be wider than the screen, or a gap shows before it loops.
+// Repeat the list until a lap has at least 6 logos; the lap is then shown twice for a seamless loop.
+const reps = Math.max(1, Math.ceil(6 / Math.max(partners.length, 1)));
+const lap = Array.from({ length: reps }, () => partners).flat();
 ---
 
 {
   partners.length > 0 && (
-    <section class="partners" aria-labelledby="partners-title">
-      <div class="container">
-        <h2 id="partners-title" class="eyebrow">Institutions we've worked with</h2>
-        <ul>
-          {partners.map((p) => (
-            <li>{p}</li>
-          ))}
-        </ul>
+    <section class="content section" aria-labelledby="partners-title">
+      <h2 id="partners-title" class="section-title">Institutions we've worked with</h2>
+
+      {/* Screen readers get the plain list once; the moving copies are hidden from them. */}
+      <ul class="visually-hidden">
+        {partners.map((p) => (
+          <li>{p.name}</li>
+        ))}
+      </ul>
+
+      <div class="viewport" aria-hidden="true">
+        <div class="track" style={`--lap-duration: ${lap.length * 4}s`}>
+          {[0, 1].map((copy) =>
+            lap.map((p, i) => (
+              <div class:list={["card", "slide", { repeat: copy === 1 || i >= partners.length }]}>
+                <Image src={p.logo} alt="" height={160} class="logo" />
+              </div>
+            )),
+          )}
+        </div>
       </div>
     </section>
   )
 }
 
 <style>
-  .partners {
-    border-top: 1px solid var(--line);
-    padding-block: 56px;
+  .viewport {
+    overflow: hidden;
+    padding-block: 6px;
+    /* Fade the logos in and out at the edges. */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
-  h2 {
-    text-align: center;
-    margin-bottom: 28px;
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .track {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
     gap: 16px;
+    width: max-content;
+    animation: scroll var(--lap-duration, 24s) linear infinite;
   }
-  li {
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 14px 24px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
+  .slide {
+    flex: none;
+    width: 240px;
+    height: 120px;
+    padding: 18px 22px;
+    display: grid;
+    place-items: center;
+  }
+  .logo {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 76px;
+    object-fit: contain;
+  }
+  /* Each lap ends 16px (one gap) further on, so shift by half the track plus half a gap. */
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-50% - 8px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewport {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .track {
+      animation: none;
+      width: auto;
+      flex-wrap: wrap;
+    }
+    .repeat {
+      display: none;
+    }
   }
 </style>

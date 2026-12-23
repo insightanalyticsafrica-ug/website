@@ -1,132 +1,117 @@
 ---
-// Layout follows concept A's "Selected research" section (featured study with its
-// figure, then text cards), restyled in the site's green palette.
-import { Image } from "astro:assets";
+// Research cards in the style of the personal site's "Featured projects". Clicking a card opens
+// the project's own page (abstract, key numbers, links to the paper).
 import { caseStudies } from "../../data/caseStudies";
 import { url } from "../../lib/url";
 
-const [featured, ...rest] = caseStudies;
 const studyUrl = (slug: string) => url(`/case-studies/${slug}/`);
 ---
 
-<section id="research" class="section research" aria-labelledby="research-title">
-  <div class="container">
-    <p class="eyebrow">Selected research</p>
-    <h2 id="research-title" class="title">Our findings, in brief</h2>
+<section id="research" class="content section" aria-labelledby="research-title">
+  <h2 id="research-title" class="section-title">Research</h2>
+  <p class="section-intro">
+    Selected studies by our team, from peer-reviewed papers to applied machine-learning work. Open any project for the
+    abstract, key numbers and a link to the full paper.
+  </p>
 
-    <article class="featured">
-      {
-        featured.image && (
-          <div class="figure">
-            <Image src={featured.image} alt={featured.imageAlt ?? ""} widths={[480, 720, 960]} sizes="(max-width: 1000px) 100vw, 600px" />
+  <div class="grid">
+    {
+      caseStudies.map((c) => (
+        <article class="card project">
+          <div class:list={["banner", `banner-${c.banner}`]}>
+            <span class="pill">{c.category}</span>
           </div>
-        )
-      }
-      <div class="body">
-        <p class="eyebrow">{featured.category}</p>
-        <h3>{featured.cardTitle}</h3>
-        <p class="summary">{featured.summary}</p>
-        <a href={studyUrl(featured.slug)} class="arrow-link">Read the case study →</a>
-      </div>
-    </article>
-
-    <div class="cards">
-      {
-        rest.map((c) => (
-          <article class="card">
-            <p class="eyebrow">{c.category}</p>
-            <h3>{c.cardTitle}</h3>
+          <div class="body">
+            <h3>
+              <a href={studyUrl(c.slug)} class="stretched">
+                {c.cardTitle}
+              </a>
+            </h3>
+            <p class="citation">
+              {c.peerReviewed && <span class="reviewed">Peer-reviewed</span>}
+              {c.source}
+            </p>
             <p class="summary">{c.summary}</p>
-            <div class="links">
-              <a href={studyUrl(c.slug)} class="arrow-link">Read the case study →</a>
-              {c.pdf && (
-                <a href={url(c.pdf)} class="arrow-link secondary" download>
-                  Download the manuscript (PDF)
-                </a>
-              )}
-            </div>
-          </article>
-        ))
-      }
-    </div>
+            <ul class="tags">
+              {c.tags.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+            <span class="arrow-link more" aria-hidden="true">
+              Read the abstract →
+            </span>
+          </div>
+        </article>
+      ))
+    }
   </div>
 </section>
 
 <style>
-  .research {
-    background: var(--research-bg);
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 20px;
   }
-  .title {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: clamp(32px, 3.6vw, 46px);
-    line-height: 1.15;
-    margin: 12px 0 48px;
-  }
-  h3 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    line-height: 1.22;
-  }
-  .summary {
-    color: var(--muted);
-  }
-  .featured {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 18px;
+  .project {
+    position: relative;
     overflow: hidden;
     display: flex;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
+    flex-direction: column;
+    transition: transform 0.15s, box-shadow 0.15s;
   }
-  .figure {
-    flex: 1 1 440px;
-    min-width: 0;
-    padding: 24px;
+  .project:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px rgba(15, 27, 51, 0.25);
+  }
+  .banner {
+    height: 112px;
+    padding: 16px 18px;
     display: flex;
-    align-items: center;
-  }
-  .figure :global(img) {
-    width: 100%;
-    border-radius: 8px;
+    align-items: flex-end;
   }
   .body {
-    flex: 1 1 440px;
-    min-width: 0;
-    padding: clamp(28px, 4vw, 48px);
+    flex: 1;
+    padding: 20px 22px 22px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    justify-content: center;
+    gap: 10px;
   }
-  .body h3 {
-    font-size: clamp(24px, 2.4vw, 30px);
+  h3 {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
   }
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 24px;
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
   }
-  .card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: clamp(28px, 3.5vw, 40px);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  /* The title link covers the whole card, so a click anywhere opens the project. */
+  .stretched::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
-  .card h3 {
-    font-size: clamp(22px, 2vw, 26px);
+  .project:hover h3 a {
+    color: var(--blue);
   }
-  .links {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
+  .project:focus-within {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
   }
-  .secondary {
+  .project :global(a:focus-visible) {
+    outline: none;
+  }
+  .summary {
+    font-size: 15px;
     color: var(--muted);
+  }
+  .tags {
+    margin-top: 4px;
+  }
+  .more {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--blue);
   }
 </style>

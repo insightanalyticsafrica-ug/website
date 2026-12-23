@@ -1,21 +1,25 @@
 ---
-import Logo from "./Logo.astro";
-import { navLinks } from "../data/site";
+// Top navigation bar: logo and name on the left, menu and "Work with us" on the right.
+// Below 1080px the menu collapses behind a menu button.
+import { Image } from "astro:assets";
+import mark from "../assets/mark.png";
+import { navLinks, site } from "../data/site";
 import { url } from "../lib/url";
 ---
 
 <header class="header">
-  <div class="container bar">
-    <a href={url("/")} class="home" aria-label="Insight Analytics Africa, home">
-      <Logo />
+  <div class="bar">
+    <a href={url("/")} class="brand" aria-label={`${site.name}, home`}>
+      <span class="badge"><Image src={mark} alt="" width={96} class="mark" /></span>
+      <span class="name">Insight Analytics <span>Africa</span></span>
     </a>
 
     <nav aria-label="Primary" class="desktop-nav">
-      {navLinks.map((l) => <a href={url(l.href)}>{l.label}</a>)}
-      <a href={url("/#contact")} class="btn btn-dark">Talk to us</a>
+      {navLinks.map((l) => <a href={url(l.href)} data-section={l.href.split("#")[1]}>{l.label}</a>)}
+      <a href={url("/#contact")} class="btn btn-gold">Work with us</a>
     </nav>
 
-    <details class="mobile-nav">
+    <details class="menu">
       <summary aria-label="Menu">
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -23,7 +27,7 @@ import { url } from "../lib/url";
       </summary>
       <nav aria-label="Primary" class="panel">
         {navLinks.map((l) => <a href={url(l.href)}>{l.label}</a>)}
-        <a href={url("/#contact")} class="btn btn-dark">Talk to us</a>
+        <a href={url("/#contact")} class="btn btn-gold">Work with us</a>
       </nav>
     </details>
   </div>
@@ -31,11 +35,36 @@ import { url } from "../lib/url";
 
 <script>
   // Close the mobile menu after choosing a link (same-page #links don't reload the page).
-  document.querySelectorAll<HTMLDetailsElement>(".mobile-nav").forEach((menu) => {
+  document.querySelectorAll<HTMLDetailsElement>(".menu").forEach((menu) => {
     menu.addEventListener("click", (e) => {
       if ((e.target as HTMLElement).closest("a")) menu.open = false;
     });
   });
+
+  // Underline the menu link of the section in view (home page only).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".desktop-nav a[data-section]")];
+  const sections = links
+    .map((a) => document.getElementById(a.dataset.section ?? ""))
+    .filter((s): s is HTMLElement => s !== null);
+  if (sections.length) {
+    const setActive = (id: string | null) =>
+      links.forEach((a) => a.classList.toggle("active", a.dataset.section === id));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    sections.forEach((s) => observer.observe(s));
+    // Nothing is underlined while the opening section is in view.
+    const top = document.getElementById("overview");
+    if (top) {
+      new IntersectionObserver(([e]) => e.isIntersecting && setActive(null), {
+        rootMargin: "-35% 0px -60% 0px",
+      }).observe(top);
+    }
+  }
 </script>
 
 <style>
@@ -43,82 +72,132 @@ import { url } from "../lib/url";
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: saturate(1.4) blur(10px);
-    border-bottom: 1px solid var(--line);
+    background: var(--navy);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px -16px rgba(14, 42, 92, 0.6);
   }
   .bar {
+    max-width: var(--content);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
     height: var(--header-h);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
   }
-  .home {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     text-decoration: none;
+    flex: none;
+  }
+  .badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--gold);
+    display: grid;
+    place-items: center;
+  }
+  .badge :global(.mark) {
+    width: 74%;
+    height: auto;
+  }
+  .name {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--white);
+  }
+  .name span {
+    color: var(--gold);
   }
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 26px;
+  }
+  .desktop-nav a:not(.btn) {
+    position: relative;
+    padding-block: 6px;
+    color: var(--on-navy);
+    text-decoration: none;
     font-size: 15px;
     font-weight: 600;
   }
-  .desktop-nav a:not(.btn) {
-    text-decoration: none;
-    color: var(--ink);
+  .desktop-nav a:not(.btn):hover,
+  .desktop-nav a.active {
+    color: var(--white);
   }
-  .desktop-nav a:not(.btn):hover {
-    color: var(--green-2);
+  .desktop-nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gold);
   }
-  .mobile-nav {
+  .desktop-nav .btn {
+    min-height: 42px;
+    padding: 8px 18px;
+  }
+  .menu {
     display: none;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1080px) {
     .desktop-nav {
       display: none;
     }
-    .mobile-nav {
+    .menu {
       display: block;
     }
     summary {
       list-style: none;
       cursor: pointer;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       display: grid;
       place-items: center;
-      border-radius: 12px;
-      color: var(--ink);
+      border-radius: 10px;
+      color: var(--white);
     }
     summary::-webkit-details-marker {
       display: none;
     }
-    .mobile-nav[open] summary {
-      background: var(--soft);
+    .menu[open] summary {
+      background: var(--navy-2);
     }
     .panel {
       position: absolute;
       left: 0;
       right: 0;
       top: var(--header-h);
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 16px 32px -16px rgba(20, 32, 27, 0.25);
-      padding: 8px var(--gutter) 20px;
+      background: var(--navy);
+      padding: 4px var(--gutter) 20px;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 16px 32px -16px rgba(15, 27, 51, 0.5);
     }
     .panel a:not(.btn) {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--white);
       text-decoration: none;
-      color: var(--ink);
       font-weight: 600;
     }
     .panel .btn {
       margin-top: 16px;
+    }
+  }
+  @media (max-width: 420px) {
+    .name {
+      font-size: 16px;
     }
   }
 </style>
