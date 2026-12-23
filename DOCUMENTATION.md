@@ -164,8 +164,10 @@ were restored with new wording in step 9.
   Health, IDRC. The SORUDA logo was cropped from a screenshot of soruda.org; ask SORUDA for the
   original file for a sharper version.
 - **Home page numbers** (peer-reviewed papers, projects, services) are counted from the data
-  files, so they stay true when content changes. The fourth, "15 regions of Uganda covered by our
-  research", is typed in `src/components/home/Hero.astro`: it comes from the under-5 malaria study.
+  files, so they stay true when content changes. Papers and projects carry a "+" ("at least this
+  many"), since the site shows only part of our work. "6+ regions of Uganda covered by our
+  research" is typed in `src/components/home/Hero.astro` (the under-5 malaria study alone covers
+  all 15).
 
 ### Step 10. Code review and clean-up (23 December 2026)
 
@@ -210,8 +212,9 @@ were restored with new wording in step 9.
   "Data Science & AI Lead" as a second line), Data & Field Operations Lead, Monitoring,
   Evaluation & Learning Lead, Research & Study Design Lead. "Founders" elsewhere on the site
   became "team" or "us".
-- The home page's first number, team size, became "15 regions of Uganda covered by our research",
-  since "Our team" already shows the four of us.
+- The home page's first number, team size, became "6+ regions of Uganda covered by our research",
+  since "Our team" already shows the four of us. Papers and projects now read "2+" and "4+";
+  services stay an exact 5, matching the list below them.
 
 ---
 
