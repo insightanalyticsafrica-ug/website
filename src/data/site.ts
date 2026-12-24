@@ -9,7 +9,6 @@ import edward from "../assets/team/edward-ikoona.png";
 import fiona from "../assets/team/fiona-agweng.jpg";
 import sorudaLogo from "../assets/partners/soruda.png";
 import makerereLogo from "../assets/partners/makerere-sph.png";
-import idrcLogo from "../assets/partners/idrc.png";
 
 // Name, description (used by search engines and link previews) and contact details.
 export const site = {
@@ -155,7 +154,6 @@ export type Partner = { name: string; logo: ImageMetadata };
 export const partners: Partner[] = [
   { name: "SORUDA", logo: sorudaLogo },
   { name: "Makerere University School of Public Health", logo: makerereLogo },
-  { name: "Infectious Diseases Research Collaboration (IDRC)", logo: idrcLogo },
 ];
 
 // True if an author's name contains a team member's surname, e.g. "Fiona Agweng" matches "Agweng Fiona".
