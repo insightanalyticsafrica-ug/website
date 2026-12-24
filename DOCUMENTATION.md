@@ -215,6 +215,11 @@ were restored with new wording in step 9.
 - The home page's first number, team size, became "6+ regions of Uganda covered by our research",
   since "Our team" already shows the four of us. Papers and projects now read "2+" and "4+";
   services stay an exact 5, matching the list below them.
+- IDRC removed from the partner logos, which now show SORUDA and Makerere University School of
+  Public Health. IDRC still appears where it is an affiliation in the Busia paper.
+- The opening headline became "We use rigorous statistics and AI to turn data into decisions you
+  can trust", and the paragraph under it now says we are built on biostatistics and use AI to
+  speed up and simplify the work. "About us" adds "We champion statistical rigour".
 
 ---
 
